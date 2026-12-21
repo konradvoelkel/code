@@ -66,7 +66,7 @@ const aufloesung = (s) => s.aufloesung
   ? `<details class="aufloesung eidl-vorab-spaeter"><summary>Auflösung</summary>${s.aufloesung}</details>`
   : "";
 
-// Das Geruest aus dem Editor, ohne Loesung (27.11.2026, SEO_002 Nr. 3): 25 Fragen
+// Das Geruest aus dem Editor, ohne Loesung (27.11.2026): 25 Fragen
 // sprechen von Code „im Editor“, und ohne JavaScript war er nirgends zu sehen. Nur ohne JavaScript
 // sichtbar (`eidl-vorab-nur-ohne-js`): mit JavaScript steht er im Editor, und ein Block, der beim
 // Hydrieren verschwindet, waere ein Layoutsprung. Die Klasse versteckt ihn per Stylesheet, also

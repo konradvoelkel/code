@@ -373,7 +373,7 @@ def deckung(dateien: list[str], texte: list[Path]) -> tuple[dict[str, list[Path]
     Die Liste der Dateien kommt aus dem Baum, die Zustaendigkeit aus den `# deckt:`-Zeilen. Damit
     faellt eine neu ausgelieferte Datei auf, fuer die niemand zustaendig ist, *und* eine Angabe,
     die auf eine Datei zeigt, die es nicht mehr gibt. Eine Liste, die nur nebenherlaeuft, wuerde
-    weder das eine noch das andere messen (PLAYBOOK §3.2).
+    weder das eine noch das andere messen.
     """
     gedeckt: dict[str, list[Path]] = {}
     leerlaufend: list[str] = []

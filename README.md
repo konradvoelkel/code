@@ -38,7 +38,7 @@ Die Python-Abhängigkeiten verwaltet [uv](https://docs.astral.sh/uv/): `pyprojec
 `uv.lock` hält die Fassungen mit sha256-Summen, und der Build installiert mit `uv sync --locked`.
 Eine Fassung heben: `uv lock -P NAME`. Welche Browser unterstützt werden: [`AGENTS.md`](AGENTS.md). Ausliefern:
 [`deploy/deploy.sh`](deploy/deploy.sh). Mitarbeiten:
-[`how_to_contribute.md`](how_to_contribute.md).
+[`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Was wo liegt
 
@@ -134,7 +134,7 @@ es bei jedem Lauf.
 **Beitragen nach oben?** Derzeit nichts Sinnvolles: fast alles hier ist entweder EiDL-spezifisch
 (Korpus, PyTorch im Worker, deutsche Oberfläche) oder eine Entscheidung, die für futurecoder.io falsch wäre
 (Firebase aus, kein CDN, eigener Build). Was grundsätzlich taugliche Kandidaten wären, steht in
-[`how_to_contribute.md`](how_to_contribute.md#was-nach-oben-gehen-könnte).
+[`CONTRIBUTING.md`](CONTRIBUTING.md#was-nach-oben-gehen-könnte).
 
 ## Lizenzen
 
