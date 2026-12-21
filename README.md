@@ -2,8 +2,7 @@
 
 Interaktive Programmieraufgaben zur Vorlesung **„Einführung in Deep Learning"** (Konrad Völkel,
 HHU Düsseldorf): 115 Aufgaben in elf Kapiteln, im Browser, ohne Server, ohne Konto, ohne Anmeldung.
-Live unter **[code.konradvoelkel.com](https://code.konradvoelkel.com)** — derzeit als Vorschau
-(`noindex`, Banner, `robots.txt` sperrt alles), solange `STAGING=1` in `deploy/site.env` steht.
+Live unter **[code.konradvoelkel.com](https://code.konradvoelkel.com)**.
 
 Studierende schreiben PyTorch, und es rechnet PyTorch: das WebAssembly-Rad 2.13 von
 [pyodide-pytorch](https://github.com/mmtftr/pyodide-pytorch) in [Pyodide](https://pyodide.org/)
