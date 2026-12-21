@@ -1,66 +1,104 @@
-# How to contribute
+# Mitarbeiten
 
-This page explains how to help build the futurecoder platform by writing code or course material.
+Dieses Repo ist **nicht** futurecoder, auch wenn es seine Historie trägt. Es ist die EiDL-Fassung:
+eigener Aufgabenkorpus, eigener Build, eigene Auslieferung, Firebase aus. Der
+[Beitragsleitfaden des Upstream](https://github.com/alexmojaki/futurecoder/blob/main/how_to_contribute.md)
+beschreibt futurecoder.io — Discord, Issues, `poetry`, Firebase-Emulatoren. Davon gilt hier nichts.
+Diese Datei stand bis zum 15.11.2026 in jener Fassung auch hier; wer sie braucht, findet sie in der
+Historie oder beim Upstream.
 
-**If you'd like to donate money, please do so at [open collective](https://opencollective.com/futurecoder).**
+## Lesereihenfolge
 
-**For translating futurecoder to languages other than English, [see this guide](https://github.com/alexmojaki/futurecoder/wiki/How-to-write-translations-for-futurecoder).**
+1. [`README.md`](README.md) — was das Projekt ist, was von wo kommt, welche Lizenz gilt.
+2. [`eidl/README.md`](eidl/README.md) — der Korpus und seine Werkzeuge, mit dem Aufbau einer Aufgabe.
 
-For starters, try using the platform to see what it's like. From the [table of contents](https://futurecoder.io/course/#toc) you can jump to any page and start immediately. No account needed. If you want to try all the debuggers, pick a page close to the end of the course where everything is enabled. See the [Controls](README.md#controls) section for instructions on enabling developer mode, this will allow you to skip or replay steps in a page to allow exploring more freely and quickly.
+Die Arbeitsnotizen (Umbau, Regeln für Aufgabentexte, Audits, Änderungsprotokoll) sind nicht Teil des
+Repositorys; Kommentare nennen den Durchgang, aus dem eine Regel stammt, und sagen den Grund selbst.
 
-Please [open an issue](https://github.com/alexmojaki/futurecoder/issues/new) about anything that's confusing, could be done better, or doesn't work. All suggestions and feedback are welcome. Tell me what interests you!
+## Der Arbeitsablauf
 
-Consider adding your thoughts and ideas to [issues labeled 'discussion'](https://github.com/alexmojaki/futurecoder/issues?q=is%3Aissue+is%3Aopen+label%3Adiscussion). Or [come have a chat about anything on discord](https://discord.gg/KwWvQCPBjW).
+```bash
+scripts/eidl_build.sh                      # ~15 min, macht alles: generieren, pytest, Frontend, Pyodide
+SKIP_TESTS=1 scripts/eidl_build.sh         # schneller, aber dann prueft nichts die Aufgaben
+```
 
-The easiest way to contribute concretely is to write learning material for the course and participate in related discussions. This doesn't require any expertise beyond knowing how Python works. See [Helping with course content](#helping-with-course-content) for more information.
+Drei Stufen von Prüfungen, von schnell nach langsam:
 
-Beyond that, there's plenty of coding work to do on the platform in Python and JavaScript. See the [list of issues](https://github.com/alexmojaki/futurecoder/issues) for some ideas, or open a new one if you want. The main priority is to choose something that interests you. If nothing really does, pick something from the ["good first issue" label](https://github.com/alexmojaki/futurecoder/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) - these are easier and will help you become familiar with the project. See [Developing](#developing) for some technical guidance.
+| Stufe | Aufruf | Was sie sieht |
+|---|---|---|
+| Lint und Schritte | `.venv/bin/python -m pytest -q tests/test_linting.py tests/test_lint_meldungen.py tests/test_markdown_rendern.py tests/test_steps.py` | jede Aufgabe mit ihrer Musterlösung, in CPython; dazu die sieben Lint-Meldungsarten (§K) und die verschachtelten Hervorhebungen (§D). 46 Prüfungen am 17.11.2026 — `scripts/eidl_build.sh` zählt diese Dateien namentlich auf, eine neue läuft im Build erst, wenn sie dort steht |
+| Echtes Pyodide | `node eidl/pyodide/test_core_tar.mjs` | dieselben Aufgaben in WebAssembly — findet, was nur dort bricht |
+| Browser | `eidl/e2e/*.js` gegen `dist/` (siehe unten) | die fertige Seite: Bedienung, Kopfzeilen, Sicherheit |
 
-## Helping with course content
+Die Proben unter [`eidl/grader_proben/`](eidl/grader_proben/README.md) messen die Aufgabenprüfung
+selbst (lässt eine hingeschriebene Konstante die Aufgabe bestehen?) und die Sicherungen im Build.
+Die Browser-Proben brauchen Playwright über `NODE_PATH` und eine gebaute Seite:
 
-Take a look at [the issues labeled "course material"](https://github.com/alexmojaki/futurecoder/issues?q=is%3Aissue+is%3Aopen+label%3A%22course+material%22). These include discussions that need opinions/ideas and small tweaks that need to be made to existing content.
+```bash
+EIDL_CSP="$(cat deploy/csp.txt)" python3 eidl/e2e/serve.py 8765 dist &
+node eidl/e2e/e2e_browser.js http://127.0.0.1:8765 /tmp
+```
 
-If you want to write fresh content, see [this issue](https://github.com/alexmojaki/futurecoder/issues/165) for the central discussion.
+## Regeln, die hier gelten
 
-Before writing anything, it's a good idea to go through some of the course to get a feel for the style. Reading all the hints on a few exercises would also help. See the [developer mode instructions](https://github.com/alexmojaki/futurecoder#controls) to quickly move back and forth between steps.
+Jede davon hat einen Grund, der einmal gemessen wurde — und jede hat eine Prüfung, die fehlschlägt,
+wenn man sie bricht. Das ist die eigentliche Regel des Projekts: **keine Zusage ohne Probe, die
+fehlschlagen kann.** Eine Prüfung, die nicht fehlschlagen kann, ist schlimmer als keine, weil sie im
+Log steht und „geprüft" sagt.
 
-It can be helpful to read through existing textbooks and such to find inspiration for material. Make sure you have permission to copy their ideas (even if you rephrase it into different words) or that it's permissively licensed. If you're not sure, ask them. I don't want anyone to accuse us of plagiarism.
+- **Aufgabeninhalte nicht stillschweigend ändern.** Texte, Musterlösungen und Prüfungen hängen am
+  Skript der Vorlesung. Änderungen gehören berichtet, nicht nur committet.
+- **Firebase bleibt aus.** `REACT_APP_DISABLE_FIREBASE=1`; der Build bricht sonst ab
+  (`scripts/pruefe_firebase.py`). Die Datenschutzerklärung sagt, dass keine Daten das Gerät
+  verlassen — das ist eine Zusage, keine Vorliebe.
+- **Keine Zugriffsprotokolle.** Im Caddy-Block steht bewusst kein `log`-Block, weil die
+  Datenschutzerklärung sagt, dass keine Protokolle geführt werden. Wer das ändert, ändert am selben
+  Tag den Satz.
+- **`'unsafe-eval'` bleibt in der CSP.** Das futurecoder-Bundle wertet Strings als JS aus; ohne
+  startet die App nicht. Das ist der Preis für Python im Browser, keine Nachlässigkeit.
+- **`Cross-Origin-Opener-Policy: same-origin` und `Cross-Origin-Embedder-Policy: require-corp`
+  bleiben.** Ohne sie gibt es kein `SharedArrayBuffer`, und ohne das kein `input()` und keinen
+  Stop-Knopf.
+- **Der Server wird ausschließlich über ein eigenes Ansible-Repository verwaltet**, nie von Hand;
+  dieses Repository liefert nur Dateien.
+- **`DRY_RUN` wirkt, sobald es gesetzt ist**, auch `DRY_RUN=0`. Echte Läufe brauchen
+  `env -u DRY_RUN`.
+- **Studierendencode ist nicht eingesperrt.** Er läuft in Pyodide im Worker und erreicht über
+  `js.eval` JavaScript. Was ihm entzogen ist (`caches`, `indexedDB`, `Worker`), ist einzeln
+  entzogen und einzeln gemessen (`eidl/e2e/precache.js`) — keine Sandbox. Wer dort etwas hinzufügt,
+  fügt die Probe dazu.
 
-If you want to contribute a solid bit of course with actual text, code, and exercises, open a new issue with a proposal draft just in markdown. Actually implementing course content in Python is trickier so I handle those details. If you're really curious, there's partial documentation [here](https://github.com/alexmojaki/futurecoder/wiki/How-course-content-works).
+Commits sind deutsch und sagen, was jetzt wahr ist, nicht was getan wurde.
 
-If you have some partial ideas you'd like to talk about but don't feel ready to open an issue, [come chat on discord](https://discord.gg/KwWvQCPBjW).
+## Was nach oben gehen könnte
 
-## Developing
+Der größte Teil dieses Repos taugt nicht für den Upstream: der Korpus ist EiDL-spezifisch, das
+PyTorch-Rad im Worker ist ein Sonderweg, die deutsche Oberfläche gehört in dessen
+Übersetzungssystem, und „Firebase aus, kein CDN, eigener Build" wären für futurecoder.io falsche
+Entscheidungen. **Zwei Befunde sind aber nicht unsere, sondern seine** — sie betreffen
+futurecoder.io und jeden anderen Fork genauso:
 
-### Testing
+1. **Der stille Rückfall auf die Firebase-Konfiguration des ersten Eintrags**
+   (`frontend/src/languages.js`). Jede Sprache ohne eigene `firebaseConfig` erbt die von
+   futurecoder.io. Ein Fork, der mit eingeschaltetem Firebase baut, schreibt damit ohne Zutun in
+   *dessen* Datenbank, mit anonymen Konten. Das ist auch für den Upstream ein Problem, nicht nur
+   für uns. Unsere Fassung wirft stattdessen beim Laden, wenn Firebase an ist und die Konfiguration
+   fehlt.
+2. **Der Precache lässt sich aus Studierendencode überschreiben.** Code im Pyodide-Worker erreicht
+   über `js.eval` `caches` und kann den Eintrag für `index.html` *und* den für
+   `static/js/main.*.js` ersetzen. Letzteres braucht gar keine CSP-Lücke: eigener Code von eigener
+   Herkunft ist erlaubt. Das überlebt Reloads, bis die Website-Daten gelöscht werden. Gemessen am
+   15.11.2026 in der Sicherheitsprüfung; `eidl/e2e/precache.js` prüft die Sperre. Die Architektur
+   ist bei futurecoder.io dieselbe.
 
-Run `pytest tests` with the poetry virtualenv active. 
+Beides ist kein Pull Request zum Mitnehmen: Punkt 1 müsste im Upstream anders aussehen (er *will*
+Firebase), und Punkt 2 gehört nicht als Vorlage-zum-Nachmachen in ein öffentliches Issue. Der Weg
+wäre eine Meldung an Alex Hall per E-Mail, mit dem Angebot, danach einen Pull Request zu schreiben.
+Entschieden ist das nicht — es steht hier, damit es nicht vergessen wird.
 
-#### `test_steps`
+## Zu futurecoder selbst beitragen
 
-The full test suite is quite slow, particularly `test_frontend`. When you are only writing course content, it's enough to run `pytest -k test_steps`.
-
-This test runs through the course, submitting the solution/program for each step (and each of its message steps) and ensuring that the response is as expected. It then records all the requests and responses. By default, this record is compared to `test_transcript.json` for equality.
-
-If you make some changes to the course, the tests will likely fail the comparison to `test_transcript.json`. Run the test again with the environment variable `FIX_TESTS=1` to update the file. Then check that the git diff looks sensible.
-
-### System overview
-
-- **Python runs in the browser with [Pyodide](https://pyodide.org/)**. There are no backend servers.
-  - This runs in a web worker (`Worker.js`) in the background so it doesn't interfere with the UI.
-  - `SharedArrayBuffer` is used for some features (`input()` and `KeyboardInterrupt`) which comes with certain restrictions, including not working on Safari.
-  - The entire `core` folder as well as several libraries are packaged into a single archive which the worker downloads (`load.py`) and extracts into Pyodide's virtual filesystem.
-  - The script `scripts/generate_static_files.py` creates the above archive and some other files and puts them under `frontend/src` to be packaged by React.
-  - When a user runs code, `Worker.js` calls the Python function `check_entry` in `checker.py`.
-    - After the code finishes running, it checks the `Page` and `Step` that the user is currently on, and calls the `Step.check` method.
-    - In most cases this is a `VerbatimStep` - the user is supposed to enter exactly the code in the text, using the AST to check for equality.
-    - Next most common is an `ExerciseStep` where a function has to pass tests and produce the same output as a given solution.
-    - The result of `Step.check` determines if the user succeeded and advances to the next step. It may also return a message to show the user, e.g. if they made a common mistake.
-- **React JS** provides the course UI.
-  - It's mostly just a standard Create-React-App, very slightly customised by craco.
-  - The UI communicates with the web worker using Comlink (`RunCode.js`).
-  - State is managed by Redux (`store.js`) with some custom utilities (`frontendlib`).
-- **Firebase** handles:
-  - Authentication: signup, login, and anonymous accounts
-  - Realtime Database stores user data: progress on each page and last page visited
-  - Hosting for the main site, although since it's just static files so it can be hosted anywhere quite easily. 
+Dafür ist dieses Repo der falsche Ort: Issues, Discord und Pull Requests liegen beim
+[Upstream](https://github.com/alexmojaki/futurecoder). Sein Beitragsleitfaden erklärt den Aufbau
+(Pyodide im Worker, `checker.py`, React/Redux, Firebase) — der gilt für den gemeinsamen Teil des
+Codes weiterhin und ist die beste Einführung in das, was hier *nicht* von uns stammt.

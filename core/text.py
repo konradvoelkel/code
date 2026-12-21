@@ -232,31 +232,6 @@ def clean_step_class(cls):
         cls.expected_code_source_term()
 
 
-def get_predictions(cls):
-    choices = getattr(cls, "predicted_output_choices", None)
-    if not choices:
-        return dict(choices=None, answer=None)
-
-    answer = cls.correct_output
-    choices = [t.get(t.prediction_choice(cls, i), choice.rstrip()).rstrip() for i, choice in enumerate(choices)]
-    error = t.get(f"output_predictions.Error", "Error")
-
-    if answer:
-        assert answer == "Error"
-        answer = error
-    else:
-        try:
-            answer = get_stdout(cls.program).rstrip()
-        except Exception as e:
-            qa_error(f"Error running program in {t.step_cls(cls)}: {e}")
-            answer = error
-
-    choices += [error]
-    if answer not in choices:
-        qa_error(f"{t.step_cls(cls)}.output_prediction_choices: correct answer {answer} not in choices {choices}")
-    return dict(choices=choices, answer=answer)
-
-
 @returns_stdout
 def get_stdout(program):
     if "\n" not in program:
@@ -387,8 +362,12 @@ class PageMeta(type):
                 name=name,
                 hints=[highlighted_markdown(hint) for hint in getattr(step, "hints", [])],
                 solution=getattr(step, "get_solution", None),
-                prediction=get_predictions(step),
                 requirements=step.get_all_requirements() if getattr(step, "is_step", False) else None,
+                # EiDL, 27.11.2026 (Maßstab für Aufgabentexte): das Geruest, das beim Betreten
+                # der Aufgabe im Editor steht, und die Auflösung, die erst nach dem Bestehen erscheint.
+                # Nur bei Aufgaben im neuen Format; sonst fehlen beide Schluessel.
+                **({"vorlage": step.vorlage} if getattr(step, "vorlage", "") else {}),
+                **({"aufloesung": highlighted_markdown(step.aufloesung)} if getattr(step, "aufloesung", "") else {}),
             )
             for index, (name, text, step) in
             enumerate(zip(self.step_names, self.step_texts(raw=False), self.steps))
@@ -437,8 +416,6 @@ class Step(ABC):
     disallowed: List[Disallowed] = []
     parsons_solution = False
     get_solution = None
-    predicted_output_choices = None
-    correct_output = None
     translate_output_choices = True
     auto_translate_program = True
     translated_tests = False
@@ -499,9 +476,15 @@ class Step(ABC):
             except SyntaxError:
                 pass
             else:
-                result["lint"] = lint(tree)
+                result["lint"] = lint(tree, bekannt_benutzt=self.erlaubt_unbenutzt())
 
         return result
+
+    def erlaubt_unbenutzt(self):
+        """Namen, die nach dem Lauf jemand anderes liest, und die der Lint darum nicht als
+        unbenutzt melden darf. Der Upstream kennt keine; `core/eidl_steps.py` nennt die Namen,
+        die der Grader verlangt (Grader-Durchgang 002, Regel 3)."""
+        return frozenset()
 
     @abstractmethod
     def check(self) -> Union[bool, dict]:
@@ -787,11 +770,16 @@ class VerbatimStep(Step):
             assert len(t1) == len(t2)
             for vc1, vc2 in zip(t1, t2):
                 self.assert_trees_equal(vc1, vc2)
-        elif isinstance(t1, ast.Str) and isinstance(t2, ast.Str):
-            if t1.s == t2.s:
+        # `ast.Str` (und `.s`) gibt es seit Python 3.14 nicht mehr -- seit 3.8 veraltet, jetzt
+        # geloescht. `ast.Constant` mit einem `str` darin ist dasselbe und laeuft auch unter 3.12
+        # (EiDL, 19.11.2026, Umstieg auf Pyodide 314). Nur Zeichenketten, nicht jede Konstante:
+        # Zahlen sollen weiter ueber den allgemeinen Zweig darunter verglichen werden.
+        elif (isinstance(t1, ast.Constant) and isinstance(t1.value, str)
+              and isinstance(t2, ast.Constant) and isinstance(t2.value, str)):
+            if t1.value == t2.value:
                 return
-            s1 = t1.s.replace(" ", "")
-            s2 = t2.s.replace(" ", "")
+            s1 = t1.value.replace(" ", "")
+            s2 = t2.value.replace(" ", "")
             if s1 == s2:
                 raise self.StringSpacesDiffer()
             raise AssertionError
@@ -837,9 +825,9 @@ def load_chapters():
     for path in sorted(chapters_dir.glob("c*.py")):
         module_name = path.stem
         full_module_name = "core.chapters." + module_name
-        import_module(full_module_name)
+        module = import_module(full_module_name)
         slug = module_name[4:]
-        title = slug.replace("_", " ").title()
+        title = getattr(module, "CHAPTER_TITLE", None) or slug.replace("_", " ").title()
         title = t.get(t.chapter_title(slug), title)
         chapter_pages = [
             select_attrs(page, "title slug")

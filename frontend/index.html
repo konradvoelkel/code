@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!-- Sprache und Herkunft setzt vite.config.js beim Bauen ein (SEO-Durchgang 18.11.2026): vorher
+     stand hier fest Englisch, waehrend die ganze Oberflaeche deutsch ist -- falsch fuer
+     Suchmaschinen und falsch fuer Vorlesestimmen. Die Herkunft kommt aus deploy/site.env. -->
+<!-- `eidl-nur-hell` stand hier bis zum 18.11.2026 und schloss die Kursseite vom Dunkelmodus
+     aus, weil Bootstrap und github-markdown-css hell gesetzt sind und ein halb dunkler Kurs wie
+     ein Fehler aussieht. Er ist jetzt fertig, also faellt sie weg. Es waren nicht die erwarteten
+     zwanzig Deklarationen: der `body` der Kursseite hatte ueberhaupt keine Grundflaeche aus den
+     Token (Bootstrap setzt ihn weiss), und daran hing fast alles andere. Was dazukam, sind die
+     dunklen Werte der Ampel und die Umkehrung der Knopfschrift -- beide gerechnet, beide in
+     `src/css/_marke.scss` und `src/css/main.scss` begruendet.
+     Die Klasse selbst bleibt im Stylesheet: die naechste Seite, die noch nicht so weit ist,
+     bekommt sie. -->
+<html lang="%SPRACHE%">
+<head>
+    <meta charset="utf-8"/>
+    <!-- Fehlte hier bis zum 19.11.2026; Messung und Grund stehen bei Punkt 9 von
+         eidl/e2e/aus_einem_guss.js (diese Datei wird ausgeliefert, der Kommentar auch). -->
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <!-- Seit dem 22.11.2026 (Prüfung gegen Modern Web Guidance): das Stylesheet kommt als eigene Datei, und
+         bis es da ist, malte der Browser im Dunkelmodus eine weisse Flaeche. -->
+    <meta name="color-scheme" content="light dark"/>
+    <link rel="icon" href="/favicon.ico" sizes="48x48"/>
+    <link rel="icon" type="image/svg+xml" href="/eidl-code-logo.svg"/>
+    <meta name="theme-color" content="#6f59a6"/>
+    <!-- Auf einer Zeile, wie die Angaben darunter: `vorrendern.mjs` schreibt sie fuer jede
+         Kapitelseite neu und sucht sie dafuer genau so. -->
+    <meta name="description" content="%BESCHREIBUNG%"/>
+    <meta property="og:title" content="%KOPFTITEL%"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:description" content="%BESCHREIBUNG%"/>
+    <link rel="canonical" href="%HERKUNFT%/eidl/"/>
+    <meta property="og:url" content="%HERKUNFT%/eidl/"/>
+    <meta property="og:site_name" content="EiDL interaktiv"/>
+    <meta property="og:locale" content="de_DE"/>
+    <meta property="og:image" content="%HERKUNFT%/eidl/sozialbild.png"/>
+    <meta property="og:image:width" content="1200"/>
+    <meta property="og:image:height" content="630"/>
+    <meta property="og:image:alt" content="EiDL interaktiv: Programmieraufgaben zur Vorlesung Einführung in Deep Learning, PyTorch im Browser"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:image:alt" content="EiDL interaktiv: Programmieraufgaben zur Vorlesung Einführung in Deep Learning, PyTorch im Browser"/>
+    <link rel="manifest" href="/manifest.json" />
+    <!-- Die Schrift der Ueberschriften frueh holen (SEO_002/003, Performance 3): ohne das fand der
+         Browser sie erst im CSS, und die Ueberschrift sprang beim Tausch. -->
+    <link rel="preload" href="/schrift/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="apple-touch-icon" href="/192x192.png">
+    <!-- Wortgleich mit `og:title`: zwei Titel fuer eine Seite sind zwei Aussagen, von denen eine
+         falsch ist. Bis zum 19.11.2026 stand hier "EiDL interaktiv" -- fuenfzehn Zeichen, die
+         den Namen nennen und nichts sagen (SEO-Durchgang, Befund 3). Wer JavaScript ausfuehrt,
+         sieht das nicht: `src/seitenkopf.js` setzt den Titel des Kapitels. Wer nicht -- die
+         meisten KI-Crawler --, sieht genau diese Zeile. Quelle: navigation.json (23.11.2026). -->
+    <title>%KOPFTITEL%</title>
+    <!-- Das `Course`-Schema, gebaut von `vite.config.js` aus `deploy/kurs.json` und dem
+         Buchindex; Begruendung und Messung stehen dort. -->
+    %SCHEMA%
+    <!-- Ohne JavaScript das ganze Kapitel, mit JavaScript Schritt fuer Schritt: das Stylesheet
+         verbirgt die spaeteren Schritte, dieser Block zeigt sie wieder (`vorrendern.mjs`). -->
+    <noscript><style>.eidl-vorab-spaeter,.eidl-vorab-nur-ohne-js{display:block!important}.eidl-vorab .copy-button{display:none!important}</style></noscript>
+</head>
+<body>
+<!-- Der vorgerenderte Text (Verschlankung Stufe 3, Punkt 4). Hier stand "You need to enable
+     JavaScript to run this app." -- englisch auf einer deutschen Seite, und das Einzige, was
+     ein Leser ohne JavaScript zu sehen bekam. React ersetzt den Inhalt von #root beim Start. -->
+<div id="root"><!--eidl-vorab-->%VORAB%<!--/eidl-vorab--></div>
+<!-- Der Einstieg. Bei Create React App fuegte der Build dieses Skript ein, bei Vite
+     steht es im Quelltext -- `index.html` ist hier die Wurzel des Bauplans und keine
+     Vorlage mehr (Abhängigkeitsabbau, Stufe B). -->
+<script type="module" src="/src/index.js"></script>
+</body>
+</html>

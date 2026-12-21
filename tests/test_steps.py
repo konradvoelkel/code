@@ -7,12 +7,22 @@ from pathlib import Path
 import core.utils
 from core import translation as t
 from core.checker import check_entry, FullRunner
-from core.text import step_test_entries, get_predictions, load_chapters
+from core.text import step_test_entries, load_chapters
 from core.utils import highlighted_markdown, make_test_input_callback
 
 core.utils.TESTING = True
 
 random.seed(0)
+
+# Ein Thread wie im Browser (27.11.2026). Pyodide rechnet auf einem Prozessorkern, also immer in
+# derselben Reihenfolge; hier verteilte PyTorch Summen auf mehrere Threads, und im vollen Bau
+# (nach den anderen Tests im selben Prozess) blieb die Musterloesung von 6.7 zweimal unter
+# 0,95 und fiel durch ihre eigene Pruefung `acc >= 0.95`. Allein lief der Test gruen.
+try:
+    import torch
+    torch.set_num_threads(1)
+except ImportError:
+    pass
 
 
 def test_steps():
@@ -90,10 +100,6 @@ def normalise_response(response, is_message, substep):
     response.pop("birdseye_objects", None)
     del response["error"]
     del response["output"]
-
-    response["prediction"] = get_predictions(substep)
-    if not response["prediction"]["choices"]:
-        del response["prediction"]
 
     message_sections = response.pop("message_sections")
     if not is_message:

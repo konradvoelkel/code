@@ -10,18 +10,16 @@ import {
   ranCode
 } from "./book/store";
 import _ from "lodash";
-import localforage from "localforage";
 import {animateScroll} from "react-scroll";
 import React from "react";
 import * as Sentry from "@sentry/react";
 import {wrapAsync} from "./frontendlib/sentry";
-import {runCodeTask, taskClient} from "./TaskClient";
+import {rechenumgebung, rechenumgebungGestartet, runCodeTask} from "./TaskClient";
 
 export const terminalRef = React.createRef();
 
 let pendingOutput = [];
 
-const birdseyeLocalStore = localforage.createInstance({name: "birdseye", storeName: "birdseye"});
 
 function inputCallback() {
   bookSetState("processing", false);
@@ -29,7 +27,19 @@ function inputCallback() {
 }
 
 export function interrupt() {
-  taskClient.interrupt();
+  if (rechenumgebungGestartet()) rechenumgebung().interrupt();
+}
+
+// Startet Pyodide, falls es noch nicht laeuft, und haelt `bookState.rechenumgebung` auf dem
+// Laufenden: "aus" -> "laedt" -> "bereit" (oder "fehler"). Die Ladeanzeige im Terminal und
+// `aria-busy` lesen diesen Zustand (27.11.2026, drittes SEO-Audit: 10 bis 28 s leeres Terminal).
+export function starteRechenumgebung() {
+  if (bookState.rechenumgebung !== "aus") return;
+  bookSetState("rechenumgebung", "laedt");
+  rechenumgebung().workerProxy.bereit().then(
+    () => bookSetState("rechenumgebung", "bereit"),
+    () => bookSetState("rechenumgebung", "fehler"),
+  );
 }
 
 let finishedLastRun = Promise.resolve();
@@ -48,6 +58,8 @@ export async function runCode(entry) {
 
 export const _runCode = wrapAsync(async function runCode({code, source}) {
   const shell = source === "shell";
+  starteRechenumgebung();
+  const taskClient = rechenumgebung();
   if (shell) {
     if (taskClient.state === "awaitingMessage") {
       bookSetState("processing", true);
@@ -89,13 +101,11 @@ export const _runCode = wrapAsync(async function runCode({code, source}) {
     expected_output: questionWizard.expectedOutput,
   };
 
-  const hasPrediction = currentStep().prediction?.choices;
-
   function outputCallback(output_parts) {
     for (const part of output_parts) {
       part.codeSource = source;
     }
-    if (hasPrediction || !terminalRef.current) {
+    if (!terminalRef.current) {
       pendingOutput.push(...output_parts);
     } else {
       showOutputParts(output_parts);
@@ -132,41 +142,22 @@ export const _runCode = wrapAsync(async function runCode({code, source}) {
   logEvent('run_code', event);
 
   if (error) {
-    Sentry.captureEvent(error.sentry_event);
-    delete error.sentry_event;
     bookSetState("error", {...error});
     showInternalErrorOutput(error.title);
     return;
   }
 
-  if (data.birdseye_objects) {
-    const {store, call_id} = data.birdseye_objects;
-    delete data.birdseye_objects;
-    Promise.all(
-      _.flatMapDeep(
-        _.entries(store),
-        ([rootKey, blob]) =>
-          _.entries(blob)
-            .map(([key, value]) => {
-              const fullKey = rootKey + "/" + key;
-              return birdseyeLocalStore.setItem(fullKey, value);
-            })
-      )
-    ).then(() => {
-      const url = "/course/birdseye/?call_id=" + call_id;
-      if (bookState.prediction.state === "hidden") {
-        window.open(url);
-      } else {
-        bookSetState("prediction.codeResult.birdseyeUrl", url);
-      }
-    });
-  }
+  // Hier stand der birdseye-Zweig: er schrieb das Objektarchiv in einen eigenen localforage-
+  // Speicher und oeffnete `/eidl/birdseye/?call_id=…`. Beides ist tot, seit Stufe O die
+  // birdseye-Oberflaeche aus dem Baum geworfen hat (2,03 MB) -- `showBirdseye` steht in `App.js`
+  // fest auf `false`, und der Pfad antwortet mit 404. Am 18.11.2026 entfernt, zusammen mit der
+  // Vorhersage-Auswahl, deren Zustand er als letzter noch las.
 
   ranCode(data);
-  if (!bookState.prediction.choices || !data.passed) {
-    showCodeResult(data);
-    terminalRef.current?.focusTerminal();
-  }
+  // Hier stand `if (!bookState.prediction.choices || !data.passed)`. `choices` war auf jedem
+  // Schritt null, die Bedingung also immer wahr (18.11.2026).
+  showCodeResult(data);
+  terminalRef.current?.focusTerminal();
 
   finishedLastRunResolve();
 
@@ -199,17 +190,32 @@ function showOutputParts(output_parts) {
   animateScroll.scrollToBottom({duration: 0, container: terminal.terminalRoot.current});
 }
 
-export const showCodeResult = ({birdseyeUrl, passed}) => {
+// `birdseyeUrl` kam aus dem birdseye-Zweig, der am 18.11.2026 entfernt ist; damit kann das Feld
+// nicht mehr gesetzt werden, und das Oeffnen des Fensters faellt mit weg.
+export const showCodeResult = ({passed, message_sections}) => {
+  // Der Grund fuer „nicht bestanden“ auch hier, unter der Ausgabe (27.11.2026, drittes SEO-Audit,
+  // SXO 4): er stand nur in der zugeklappten Karte „Rückmeldung“, auf dem
+  // Telefon ueber dem Editor und damit ausser Sicht -- man schaut nach dem Ausfuehren hierher.
+  // Nur die Meldungen der Pruefung (`messages`); Stilhinweise bleiben in der Karte.
+  const meldungen = (message_sections || [])
+    .filter((s) => s.type === "messages")
+    .flatMap((s) => s.messages || []);
+  if (!passed && meldungen.length) {
+    pendingOutput.push({type: 'rueckmeldung', meldungen});
+  }
   pendingOutput.push({text: '>>> ', type: 'shell_prompt'});
   showOutputParts(pendingOutput);
   pendingOutput = [];
+  // Auf dem Telefon steht das Terminal unter dem Editor und damit unter dem Bildschirmrand: den
+  // Grund sah man erst nach dem Scrollen (gemessen am 27.11.2026, 390 × 844). `nearest` tut am
+  // Desktop nichts, dort steht das Terminal neben dem Text und ist schon im Bild.
+  if (!passed && meldungen.length) {
+    setTimeout(() => document.querySelector(".eidl-terminal-rueckmeldung")
+      ?.scrollIntoView({block: "nearest"}), 0);
+  }
 
   if (passed) {
     moveStep(1);
-  }
-
-  if (birdseyeUrl) {
-    window.open(birdseyeUrl);
   }
 }
 

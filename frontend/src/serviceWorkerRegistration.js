@@ -1,7 +1,15 @@
-// `npm start` tends to set the path to `/course` without a trailing `/`
+// `npm start` tends to set the path to `/eidl` without a trailing `/`
 // which stops the service worker from working. Redirect if necessary.
-if (window.location.pathname !== "/course/") {
-  window.location.pathname = "/course/";
+//
+// EiDL (19.11.2026, Vorrendern): hier stand `pathname !== "/eidl/"` -- JEDE andere Adresse sprang
+// auf die Huelle. Bis dahin gab es keine andere; seit jedes Kapitel einen Pfad
+// `/eidl/kapitel/<slug>/` hat, haette das jede Kapitelseite auf `/eidl/` zurueckgeworfen, samt
+// Verlust des Kapitels. Gemeint war immer nur der fehlende Schraegstrich, also wird genau der
+// behandelt -- und alles ausserhalb von `/eidl/` wie vorher auf die Huelle gelenkt.
+if (window.location.pathname === "/eidl") {
+  window.location.pathname = "/eidl/";
+} else if (!window.location.pathname.startsWith("/eidl/")) {
+  window.location.pathname = "/eidl/";
 }
 
 // Reference: https://cra.link/PWA

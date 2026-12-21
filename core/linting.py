@@ -66,10 +66,18 @@ Check your code again and change the repeated key to something unique.
 }
 
 
-def lint(tree):
+def lint(tree, bekannt_benutzt=()):
     # Wrap the whole module in a function
     # so that pyflakes thinks global variables are local variables
     # and reports when they are unused
+    #
+    # `bekannt_benutzt` (Grader-Durchgang 002, Regel 3): die Namen, die nach
+    # dem Lauf jemand ANDERES liest -- in EiDL der Grader, aus dem Namensraum. Ohne diese Liste ist
+    # jede Antwortvariable "unbenutzt", denn der Studierendencode liest sie nicht wieder; gezählt
+    # an den Musterlösungen meldete der Lint bei 100 von 113 Aufgaben genau die Variable, die die
+    # Aufgabe verlangt. Was die Prüfung nicht wissen kann, darf sie nicht behaupten -- also
+    # bekommt sie den Kontext, und eine ANDERE unbenutzte Variable wird weiter gemeldet.
+    bekannt_benutzt = frozenset(bekannt_benutzt)
     function_tree = ast.parse("def f(): 0")
     function_tree.body[0].body = tree.body
 
@@ -77,6 +85,12 @@ def lint(tree):
     ch.messages.sort(key=lambda m: m.lineno)
     for message in ch.messages:
         cls = type(message)
+        # pyflakes nennt einen Import mit Alias „numpy as np"; gebunden ist der Name hinter „as".
+        if cls in (UnusedVariable, UnusedImport) and message.message_args[0].split(" as ")[-1] in bekannt_benutzt:
+            # Auch Importe (Strang A, Runde 2, 19.11.2026): `import torch` meldete der Lint bei vier
+            # von sechs Personas als unbenutzt -- dabei zeigt die Einführung des Kurses genau diese
+            # Zeile, und die Umgebung stellt `torch` ohnehin bereit.
+            continue
         if cls in MESSAGES:
             message_format = t.get(t.pyflakes_message(cls), MESSAGES[cls])
             yield message_format.format(*message.message_args)

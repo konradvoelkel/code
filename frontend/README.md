@@ -1,68 +1,32 @@
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# frontend
 
-## Available Scripts
+Das React-Frontend von [futurecoder](https://github.com/alexmojaki/futurecoder) (MIT, © 2020 Alex
+Hall). Der Upstream setzt es mit Create React App auf und passt es über craco an; **hier baut es
+seit dem 18.11.2026 Vite** (`vite.config.js`, Begründung in
+Abhängigkeitsabbau, Stufe B). Diese Datei enthielt die
+Standardvorlage von Create React App; sie steht beim
+[Upstream](https://github.com/alexmojaki/futurecoder/blob/main/frontend/README.md) und in der
+Historie.
 
-In the project directory, you can run:
+**`npm start` allein genügt hier nicht.** Der Entwicklungsserver braucht Dateien, die erst der
+Python-Teil erzeugt (`chapters.json`, `pages.json`, `python_core.tar`, die Übersetzung), und
+Pyodide muss unter `public/pyodide/` liegen. Der Weg ist `scripts/eidl_build.sh` im
+Wurzelverzeichnis; einen gebauten Baum sieht man am besten so an:
 
-### `npm start`
+```bash
+EIDL_CSP="$(cat deploy/csp.txt)" python3 eidl/e2e/serve.py 8765 dist     # → http://127.0.0.1:8765/course/
+```
 
-Runs the app in the development mode.<br />
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+Was hier von uns ist (Einzelheiten in [`../README.md`](../README.md#was-wo-liegt)):
 
-The page will reload if you make edits.<br />
-You will also see any lint errors in the console.
+| Datei | Änderung |
+|---|---|
+| `src/Worker.js` | Pyodide aus dem eigenen Bündel statt vom CDN; `PARALLEL=0`, `DEV=PYTHON`; entzieht `caches`, `indexedDB`, `Worker`, `SharedWorker`, bevor Studierendencode läuft |
+| `src/service-worker.js` | liefert aus einem Cache nur aus, was aus dem Netz kam (Herkunft am `type`, nicht an den Kopfzeilen) |
+| `src/languages.js` | kein stiller Rückfall auf die Firebase-Konfiguration von futurecoder.io mehr; das Modul wirft, wenn Firebase an ist und die Konfiguration fehlt |
+| `src/eidl/Moderation.js` | die Ansicht `?mod=1` für Korrekturen am Aufgabentext ohne Build |
+| `src/App.js`, `src/book/store.js`, `src/TableOfContents.js`, `src/css/main.scss` | Oberfläche: Banner der Vorschau, Navigation, EiDL-Farben |
+| `public/` | Logo, Favicons, `manifest.json`, `index.html` |
 
-### `npm test`
-
-Launches the test runner in the interactive watch mode.<br />
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.<br />
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.<br />
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (Webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/code-splitting
-
-### Analyzing the Bundle Size
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size
-
-### Making a Progressive Web App
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app
-
-### Advanced Configuration
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/advanced-configuration
-
-### Deployment
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/deployment
-
-### `npm run build` fails to minify
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify
+Die drei ersten Zeilen haben je eine Probe, die fehlschlägt, wenn man sie zurückdreht:
+`eidl/e2e/precache.js`, `eidl/e2e/kein_firebase.js`, `eidl/grader_proben/firebase_aus.py`.

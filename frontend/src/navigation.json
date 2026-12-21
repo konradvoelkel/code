@@ -1,0 +1,86 @@
+{
+  "_warum": [
+    "Die Adressen dieses Angebots und die Fusszeile -- die EINZIGE Quelle dafuer (18.11.2026).",
+    "",
+    "Gelesen wird diese Datei von zwei Seiten, genau wie `css/_marke.scss` bei den Farben:",
+    "  * `frontend/src/Fusszeile.js` baut daraus die Fusszeile der Kursseite und des",
+    "    Inhaltsverzeichnisses (React, ueber Vite),",
+    "  * `deploy/site_texte.py` baut daraus die Fusszeile der statischen Seiten, die Sitemap",
+    "    und die Beschreibungen in den Kopfzeilen.",
+    "",
+    "WARUM SIE ENTSTAND: gemessen am 18.11.2026 fuehrte keine Seite ausser der Startseite zur",
+    "Startseite zurueck, die Kursseite verlinkte ueberhaupt nur das Inhaltsverzeichnis, und",
+    "Impressum und Datenschutz kannten einander und die Uebungen, aber nicht das Verzeichnis.",
+    "Vier Seiten, vier verschiedene Fusszeilen, jede von Hand -- und jede neue Seite haette eine",
+    "fuenfte bekommen. Eine Liste an einer Stelle macht aus der Frage \"wohin kommt man von hier\"",
+    "eine Tatsache statt einer Gewohnheit, und `eidl/e2e/wegweiser.js` prueft sie nach.",
+    "",
+    "`fuss` ist der Text in der Fusszeile; `null` heisst: diese Adresse steht nicht darin (die",
+    "Uebungen selbst nicht, weil man von dort kommt -- der Weg dorthin ist das Verzeichnis).",
+    "`sitemap` ist eine Entscheidung und kein Durchlauf durch dist/: die Lizenzdatei ist ein",
+    "Text und keine Seite, und `#toc` ist dieselbe Adresse wie die Uebungen. Impressum und",
+    "Datenschutz stehen seit dem 27.11.2026 nicht darin (sie gehören in keinen",
+    "Index und keine Sitemap): eine Seite mit Schrägstrich am Ende und `sitemap: false` trägt `noindex`",
+    "(`deploy/site_texte.py`) und fehlt in llms.txt."
+  ],
+  "seiten": [
+    {
+      "pfad": "/",
+      "titel": "Start",
+      "fuss": "Start",
+      "sitemap": true,
+      "beschreibung": "Interaktive PyTorch-Programmieraufgaben zur Vorlesung „Einführung in Deep Learning“ – im Browser, ohne Installation, Code und Fortschritt bleiben auf dem eigenen Gerät."
+    },
+    {
+      "pfad": "/eidl/",
+      "titel": "Übungen",
+      "kopftitel": "EiDL interaktiv: Übungen zu Einführung in Deep Learning",
+      "fuss": null,
+      "sitemap": true,
+      "beschreibung": "Die Übungsumgebung: PyTorch-Code im Browser ausführen, mit Rückmeldung zu jeder Aufgabe."
+    },
+    {
+      "pfad": "/eidl/#toc",
+      "titel": "Inhaltsverzeichnis",
+      "fuss": "Inhaltsverzeichnis",
+      "sitemap": false,
+      "beschreibung": null
+    },
+    {
+      "pfad": "/ueber/",
+      "titel": "Über",
+      "fuss": "Über",
+      "sitemap": true,
+      "beschreibung": "Woher die Aufgaben kommen, wie sie geprüft werden, womit diese Seite rechnet und was Lehrende wissen sollten."
+    },
+    {
+      "pfad": "/impressum/",
+      "titel": "Impressum",
+      "fuss": "Impressum",
+      "sitemap": false,
+      "beschreibung": "Anbieterkennzeichnung für EiDL interaktiv."
+    },
+    {
+      "pfad": "/datenschutz/",
+      "titel": "Datenschutz",
+      "fuss": "Datenschutz",
+      "sitemap": false,
+      "beschreibung": "Was dieses Angebot speichert und was nicht – alles bleibt im Browser."
+    },
+    {
+      "pfad": "/LIZENZEN.txt",
+      "titel": "Lizenzen",
+      "fuss": "Lizenzen",
+      "sitemap": false,
+      "beschreibung": null
+    }
+  ],
+  "_skript": [
+    "Die Adresse des Vorlesungsskripts, zu dem diese Uebungen gehoeren. Steht sie hier, dann",
+    "verlinken Inhaltsverzeichnis und Fusszeile sie; steht `null`, dann nicht, und der Build",
+    "sagt es in einer Zeile. Keine erfundene Adresse: ein toter Link ins Skript ist schlimmer",
+    "als keiner, weil er genau dann versagt, wenn jemand etwas nachschlagen will."
+  ],
+  "skript": "https://eidl-skript-131e30.pages.cs.uni-duesseldorf.de/",
+  "skript_titel": "Vorlesungsskript „Einführung in Deep Learning“"
+}

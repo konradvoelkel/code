@@ -1,0 +1,120 @@
+torch 2.15.0+cpu | Python 3.14.6 | linux | 115 Aufgaben
+  ✓   0.1   0.00s  Hadamard-Produkt                                           ok 
+  ✓   0.2   0.00s  Skalarprodukt entlang der ersten Achse                     ok 
+  ✓   0.3   0.00s  Orthogonalitätstest                                        ok 
+  ✓   0.4   0.00s  Einen orthogonalen Vektor finden                           ok 
+  ✓   0.5   0.00s  Länge und Normalisierung                                   ok 
+  ✓   0.6   0.00s  Winkel zwischen zwei Vektoren                              ok 
+  ✓   0.7   0.00s  Projektion auf eine Gerade                                 ok 
+  ✓   0.8   0.00s  Aktivierungen und Abstände zur Entscheidungsgrenze         ok 
+  ✓   0.9   0.00s  Zufällige Punkte in der Ebene                              ok 
+  ✓  0.10   0.00s  Skalarprodukt ohne fertige Methoden                        ok 
+  ✓   1.1   0.00s  Tensor erzeugen: Shape, Stufe, dtype                       ok 
+  ✓   1.2   0.00s  Shapes vorhersagen: Matrixprodukt, Reduktion, unsqueeze, B ok 
+  ✓   1.3   0.00s  Bildbatch in (N, C, H, W) und Flatten                      ok 
+  ✓   1.4   0.00s  reshape mit −1                                             ok 
+  ✓   1.5   0.00s  Broadcasting: Additionstabelle                             ok 
+  ✓   1.6   0.00s  Standardisieren per Broadcasting                           ok 
+  ✓   1.7   0.00s  Spur und tr(AB) = tr(BA)                                   ok 
+  ✓   1.8   0.00s  Indexierung und Slicing                                    ok 
+  ✓   1.9   0.00s  Negative Einträge auf 0 setzen (Maske)                     ok 
+  ✓  1.10   0.00s  Einträge zuweisen (in-place)                               ok 
+  ✓  1.11   0.00s  Klassenvorhersage per argmax                               ok 
+  ✓  1.12   0.00s  One-Hot-Kodierung                                          ok 
+  ✓  1.13   0.00s  Kosinus-Ähnlichkeitsmatrix eines Batches                   ok 
+tensor([5., 0., 0.], dtype=torch.float64) tensor([0., 0., 0.], dtype=torch.float64)
+  ✓  1.14   0.00s  from_numpy teilt den Speicher                              ok 
+  ✓  1.15   0.00s  Tensoren stapeln und verketten                             ok 
+  ✓  1.16   0.00s  Achsen vertauschen: (N, H, W, C) → (N, C, H, W)            ok 
+  ✓   2.1   0.00s  Heaviside-Funktion                                         ok 
+  ✓   2.2   0.00s  Perzeptron-Inferenz mit Bias-Trick                         ok 
+  ✓   2.3   0.00s  perceptron_loss: Anzahl Fehlklassifikationen               ok 
+  ✓   2.4   0.00s  Ein Schritt der Perzeptronregel                            ok 
+  ✓   2.5   0.00s  Wie viele Updates bis zur richtigen Klasse?                ok 
+  ✓   2.6   0.00s  Perzeptron trainieren (Einzelupdates)                      ok 
+  ✓   2.7   0.00s  Perzeptron im Batch: alle Updates einer Epoche auf einmal  ok 
+  ✓   2.8   0.00s  Iris: setosa gegen versicolor                              ok 
+  ✓   2.9   0.00s  Perzeptron auf make_moons                                  ok 
+  ✓  2.10   0.00s  AND und NAND als Perzeptron                                ok 
+  ✓  2.11   0.00s  Entscheidungsgrenze: Gitter klassifizieren                 ok 
+  ✓   3.1   0.00s  Sigmoid selbst implementieren                              ok 
+  ✓   3.2   0.00s  Symmetrie σ(−x) = 1 − σ(x)                                 ok 
+  ✓   3.3   0.01s  σ′(x) = σ(x)σ(−x) per Autograd                             ok 
+  ✓   3.4   0.00s  Softmax implementieren                                     ok 
+  ✓   3.5   0.00s  Numerisch stabile Softmax                                  ok 
+  ✓   3.6   0.00s  Binäre Softmax ist Sigmoid                                 ok 
+  ✓   3.7   0.00s  BCE, Entropie und KL-Divergenz                             ok 
+  ✓   3.8   0.00s  Binäre Kreuzentropie über einen Batch                      ok 
+  ✓   3.9   0.00s  Kreuzentropie mit Logits (mehrere Klassen)                 ok 
+  ✓  3.10   0.00s  Gradient der BCE nach dem Logit: σ(z) − y                  ok 
+  ✓  3.11   0.00s  Logistische Regression mit der Updateregel                 ok 
+  ✓  3.12   0.00s  Precision und Recall                                       ok 
+  ✓  3.13   0.00s  Odds und Logit als Umkehrung der Sigmoide                  ok 
+  ✓   4.1   0.00s  Gradient von L(w) = (1 − w·x)² per Autograd                ok 
+  ✓   4.2   0.00s  Finite Differenzen gegen Autograd                          ok 
+  ✓   4.3   0.00s  Ein Gradientenschritt landet im Minimum                    ok 
+  ✓   4.4   0.00s  Schwache Ableitung von ReLU und Betrag                     ok 
+  ✓   4.5   0.00s  Perzeptron-Loss und sein Gradient                          ok 
+  ✓   4.6   0.00s  Backprop durch zwei ReLU-Neuronen                          ok 
+  ✓   4.7   0.00s  Mini-Netz: Forward, Backward, SGD-Schritt                  ok 
+  ✓   4.8   0.00s  Einfrieren eines Parameters                                ok 
+  ✓   4.9   0.00s  Geteilte Gewichte: Gradienten addieren sich                ok 
+  ✓  4.10   0.00s  Gradienten akkumulieren und zurücksetzen                   ok 
+  ✓  4.11   0.00s  Gradient und Richtungsableitung der Eierkartonfläche       ok 
+  ✓  4.12   0.00s  Jacobi-Matrix der Softmax                                  ok 
+  ✓  4.13   0.00s  Totes ReLU-Neuron                                          ok 
+  ✓  4.14   0.00s  Kettenregel prüfen: d/dx sin(x²)                           ok 
+  ✓  4.15   0.00s  Den Berechnungsgraphen ablaufen (grad_fn)                  ok 
+  ✓   5.1   0.00s  Aktivierungsfunktionen selbst bauen                        ok 
+  ✓   5.2   0.00s  Betrag aus zwei ReLUs                                      ok 
+  ✓   5.3   0.00s  XOR mit zwei Schichten von Hand                            ok 
+  ✓   5.4   0.00s  x² stückweise linear aus ReLUs                             ok 
+  ✓   5.5   0.00s  Produkt über die Polarisationsidentität                    ok 
+  ✓   5.6   0.00s  Rechteckfunktion aus zwei steilen Sigmoiden                ok 
+  ✓   5.7   0.00s  Dreieck und Trapez aus ReLUs                               ok 
+  ✓   5.8   0.00s  Interpolation mit minimaler Norm                           ok 
+  ✓   6.1   0.00s  Lineare Schicht: Shape und Parameterzahl                   ok 
+  ✓   6.2   0.00s  Lineare Regression per Gradientenabstieg (von Hand)        ok 
+  ✓   6.3   2.42s  Dasselbe mit einem Optimizer                               ok 
+  ✓   6.4   0.00s  SGD gegen Momentum im flachen Tal                          ok 
+  ✓   6.5   0.00s  Ein Adam-Schritt nachgerechnet                             ok 
+  ✓   6.6   0.02s  MLP lernt XOR                                              ok 
+  ✓   6.7   0.02s  MLP auf make_moons (Mini-Batches)                          ok 
+  ✓   6.8   0.00s  Batches zählen: der letzte darf kleiner sein               ok 
+  ✓   6.9   0.00s  Parameter eines Autoencoders zählen                        ok 
+  ✓  6.10   0.00s  Dropout nur im Training                                    ok 
+  ✓  6.11   0.00s  Zu große Lernrate divergiert                               ok 
+  ✓  6.12   0.01s  Universelle Approximation: sin(x) mit einer versteckten Sc ok 
+  ✓   7.1   0.00s  1D-Faltung von Hand und mit conv                           ok 
+  ✓   7.2   0.00s  Max- und Average-Pooling (Binning)                         ok 
+  ✓   7.3   0.00s  Shape-Rechnung durch ein kleines CNN                       ok 
+  ✓   7.4   0.00s  Ausgabegröße ⌊(n + 2p − k)/s⌋ + 1                          ok 
+  ✓   7.5   0.00s  Gauß-Weichzeichner für eine Zeitreihe                      ok 
+  ✓   7.6   0.00s  Kantenfilter auf einem kleinen Bild                        ok 
+  ✓   7.7   0.00s  Kleines CNN: Forward und Backward                          ok 
+  ✓   7.8   0.00s  Parameter: Faltung gegen voll verbundene Schicht           ok 
+  ✓   8.1   0.01s  Autoencoder mit Flaschenhals trainieren                    ok 
+  ✓   8.2   0.00s  Denoising: wohin gehört das Rauschen?                      ok 
+  ✓   8.3   0.00s  KL-Term des VAE                                            ok 
+  ✓   8.4   0.00s  Reparametrisierungstrick                                   ok 
+  ✓   8.5   0.00s  Skip-gram-Paare erzeugen                                   ok 
+  ✓   8.6   0.00s  Embedding = One-Hot × Gewichtsmatrix                       ok 
+  ✓   8.7   0.00s  Wortarithmetik: Kosinus gegen euklidisch                   ok 
+  ✓   8.8   0.00s  Lineare Interpolation im latenten Raum                     ok 
+  ✓   8.9   0.00s  Message Passing auf einem Graphen                          ok 
+  ✓   9.1   0.00s  Wie lange erinnert sich ein RNN?                           ok 
+  ✓   9.2   0.00s  RNN-Zelle für einen Batch von Sequenzen                    ok 
+  ✓   9.3   0.00s  Eine LSTM-Zelle selbst schreiben                           ok 
+  ✓   9.4   0.00s  Attention-Gewichte von Hand                                ok 
+  ✓   9.5   0.00s  Scaled Dot-Product Attention                               ok 
+  ✓   9.6   0.00s  Kausale Maske                                              ok 
+  ✓   9.7   0.00s  Sinusförmige Positionsembeddings                           ok 
+  ✓  10.1   0.00s  Softmax mit Temperatur                                     ok 
+  ✓  10.2   0.00s  Distillation Loss                                          ok 
+  ✓  10.3   0.00s  FGSM mit gegebenem Gradienten                              ok 
+  ✓  10.4   0.00s  FGSM per Autograd auf einem Klassifikator                  ok 
+  ✓  10.5   0.00s  GAN-Losses aus Diskriminator-Ausgaben                      ok 
+  ✓  10.6   0.00s  GAN-Schritt: detach trennt Generator und Diskriminator     ok 
+
+Laufzeit gesamt 2.5s; Median je Aufgabe 0.00s; Maximum 2.42s
+Bestanden: 115 / 115

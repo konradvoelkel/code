@@ -1,93 +1,238 @@
+// Das Inhaltsverzeichnis (`/eidl/#toc`).
+//
+// Diese Datei ist am 18.11.2026 neu geschrieben worden, weil sie als einzige Seite des Angebots
+// ein eigenes Gestaltungssystem mitbrachte -- geerbt vom Upstream, hier nie entschieden. Gemessen
+// an der ausgelieferten Seite:
+//
+//   * **Eine einzige bunte Farbe**, `oklch(0.705 0.145 166.6)` -- ein Gruen, **128 Grad** vom
+//     Markenton entfernt. Zusammen mit `#222` und `#333` als Flaechen ist das die Palette eines
+//     dunklen Bootstrap-Themes (`#00bc8c` ist dessen Signalgruen), das sonst nirgends vorkommt.
+//   * **Ein dritter Schriftstapel**: `"Helvetica Neue", Helvetica, Arial` gegen `system-ui` auf
+//     den statischen Seiten und `-apple-system, BlinkMacSystemFont …` auf der Kursseite. Auf
+//     Linux faellt der dritte auf eine andere Schrift zurueck als der erste; der Unterschied ist
+//     sichtbar und nicht nur notiert. Dazu kam in `.backend .container` ein vierter, mit `Ubuntu`
+//     an erster Stelle.
+//   * **Eine eigene Groessenskala**: h1 mit 60 px gegen 32 px im Kurs, Links mit 18 px und
+//     Zeilenabstand 36 px (das Doppelte), Grundtext mit 14 px.
+//   * **Dunkel**, als einzige Seite -- waehrend die Kursseite ausdruecklich *nicht* am
+//     Dunkelmodus teilnimmt, weil der dort noch nicht fertig ist (`_marke.scss`). Eine einzelne
+//     dunkle Seite ist nicht „der Dunkelmodus", sondern ein Ausreisser.
+//
+// Am selben Tag, eine Runde spaeter, kam das **Raster** dazu -- die vierte Sache, die vier Seiten
+// vierfach beantwortet hatten. Farbe und Schrift stimmten da schon ueberein, und trotzdem sah man
+// sofort, dass dies eine andere Seite ist: die statischen Seiten liefen in einer zentrierten
+// Spalte von 42rem, diese hier in Bootstraps `container` (bis 1140 px) mit einer `col-md-9`
+// darin. Abstaende sind die Handschrift, die man zuerst bemerkt und zuletzt benennt. Jetzt
+// traegt `.toc-spalte` `--mass` aus `_marke.scss`, dieselbe Zeilenlaenge wie ueberall.
+@use "marke";
 
 .toc {
-    font-family: "Helvetica Neue",Helvetica,Arial,sans-serif;
-    font-size: 14px;
-    line-height: 1.42857143;
-    padding-bottom: 30px;
-    color: #eee;
-    background-color: #222;
+  font-family: var(--schrift);
+  font-size: 1.0625rem;  // 17 px bei der Vorgabe; rem folgt der eingestellten Grundgroesse
+  line-height: 1.55;
+  padding-bottom: 0;
+  color: var(--tinte);
+  background-color: var(--grund);
 
-    div.container, h1, h2, h3, p, a {
-        font-family: inherit;
-        font-size: inherit;
-        line-height: inherit;
-    }
+  p, a {
+    font-family: inherit;
+    line-height: inherit;
+  }
 
-    a:hover {
-        color: #007053;
-        text-decoration: underline;
-    }
+  // Die Ueberschriften standen hier bis zum 18.11.2026 mit in der `inherit`-Zeile -- gedacht
+  // war sie gegen die vier fremden Stapel des alten Themes. Mit der Anzeigeschrift wurde daraus
+  // eine Falle: `.toc h1` (0,1,1) schlaegt `h1` (0,0,1), also blieb genau diese eine Seite bei
+  // der Systemschrift. Gefunden hat es Punkt 2 von `aus_einem_guss.js`, nachdem er Rollen misst
+  // statt nur zu zaehlen -- vorher haette „zwei Stapel" wie der gewollte Zustand ausgesehen.
+  h1, h2, h3 {
+    font-family: var(--schrift-anzeige);
+    line-height: inherit;
+    letter-spacing: -.015em;
+  }
 
-    a {
-        color: #00bc8c;
-        text-decoration: none;
-        background-color: transparent;
+  a {
+    color: var(--marke);
+    text-decoration: none;
+    background-color: transparent;
+
+    &:hover,
+    &:focus {
+      color: var(--marke-tief);
+      text-decoration: underline;
     }
+  }
 }
 
+// Die eine Spalte. Dieselbe Zeilenlaenge und dieselben Raender wie `main` auf der Startseite, dem
+// Impressum, dem Datenschutz und der Ueber-Seite -- dort gesetzt von `deploy/site_texte.py`, hier
+// von Sass, beide aus denselben Token.
+.toc-spalte {
+  max-width: var(--mass);
+  margin: 0 auto;
+  padding-left: var(--rand);
+  padding-right: var(--rand);
+}
+
+// Der Kopf trug eine eigene dunkle Flaeche mit Textschatten. Jetzt die ruhige Markenflaeche --
+// dieselbe, die auf der Kursseite die Aufklappboxen traegt, damit beide Seiten sich erkennen.
+// Die Flaeche laeuft ueber die ganze Breite, der Text darin nicht: so bleibt die Spalte dieselbe
+// wie unten, und die Seite bekommt trotzdem einen Kopf und keinen Kasten.
 .toc-header {
+  position: relative;
+  padding: 2.5rem 0 2rem;
+  text-align: left;
+  color: var(--tinte);
+  background-color: var(--flaeche);
+  border-bottom: 1px solid var(--linie);
+
+  // DAS RASTER (18.11.2026). Zwei Lagen Zellen, die zweite um eine halbe Zelle verschoben und
+  // schwaecher -- das ist die Batch-Achse, die sich in die Tiefe staffelt. Begruendung und
+  // Herkunft des Motivs stehen in `_marke.scss`.
+  //
+  // Die Maske ist der ganze Trick und zugleich die Leitplanke: sie laesst das Raster nur in den
+  // Raendern stehen, nie hinter der Textspalte. Auf dem Telefon gibt es keine Raender, also
+  // verschwindet es von selbst -- ohne Medienabfrage, ohne Sonderfall. 50% minus die halbe
+  // Spaltenbreite ist genau der linke Rand.
+  //
+  // `::before` und nicht `background-image` am Element selbst: so bleibt die Flaeche
+  // (`--flaeche`) eine eigene Schicht darunter, und das Raster laesst sich maskieren, ohne die
+  // Flaeche mitzumaskieren.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      repeating-linear-gradient(to right, var(--raster-linie) 0 1px, transparent 1px var(--raster-zelle)),
+      repeating-linear-gradient(to bottom, var(--raster-linie) 0 1px, transparent 1px var(--raster-zelle)),
+      repeating-linear-gradient(to right, var(--raster-linie) 0 1px, transparent 1px calc(var(--raster-zelle) * 3)),
+      repeating-linear-gradient(to bottom, var(--raster-linie) 0 1px, transparent 1px calc(var(--raster-zelle) * 3));
+    background-position: 0 0, 0 0,
+      calc(var(--raster-zelle) / 2) calc(var(--raster-zelle) / 2),
+      calc(var(--raster-zelle) / 2) calc(var(--raster-zelle) / 2);
+    opacity: .55;
+    $frei: calc(50% - var(--mass) / 2 - var(--rand));
+    mask-image: linear-gradient(to right,
+      #000 0, #000 #{$frei}, transparent #{$frei},
+      transparent calc(100% - #{$frei}), #000 calc(100% - #{$frei}), #000 100%);
+  }
+
+  // Der Inhalt liegt ueber dem Raster, nicht darunter.
+  > * {
     position: relative;
-    padding: 40px 0 50px 0;
-    color: rgba(255, 255, 255, 0.6);
-    text-align: center;
-    text-shadow: 0 1px 0;
-    background-color: #333333;
-    text-align: left;
+  }
 
-    h1 {
-        margin-top: 0;
-        color: #fff;
-        margin-bottom: 10px;
-        font-size: 60px;
-        line-height: 1;
-        font-weight: 500;
-    }
+  h1 {
+    margin: 0 0 .6rem;
+    font-size: 2rem;
+    line-height: 1.2;
+    font-weight: 600;
+    color: var(--tinte);
+  }
 
-    p {
-        margin: 0;
-        line-height: 1.4;
-        font-size: 20px;
-        padding-right: 200px;
-    }
+  p {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    color: var(--leise);
+  }
+
+  // Der Weg ins Skript. Dunkler als der Nebentext darueber, weil er ein Angebot ist und keine
+  // Fussnote -- aber ohne eigene Flaeche, damit er nicht mit dem Titel konkurriert.
+  .toc-skript {
+    margin-top: .9rem;
+    font-size: 1rem;
+    color: var(--tinte);
+  }
 }
 
 .toc-container {
-    h1 {
-        padding-top: 20px;
-        margin-top: 0;
-        margin-bottom: 20px;
-        font-size: 36px;
-        font-weight: 500;
-        line-height: 1.1;
+  padding-bottom: var(--luft-unten);
+
+  h1 {
+    padding-top: 1.5rem;
+    margin: 0 0 1rem;
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  h2 {
+    margin: 1.75rem 0 .4rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: inherit;
+  }
+
+  #toc-toc {
+    padding-bottom: .5rem;
+    margin: 2rem 0 1rem;
+    border-bottom: 1px solid var(--linie);
+  }
+
+  // Eine Liste von Zielen, keine Verschachtelung um ihrer selbst willen. Die Zahlen bleiben
+  // (`list-style: decimal`), weil der Kurs eine Reihenfolge hat und die Zahl beim Wiederfinden
+  // hilft -- „ich war bei 7" ist einfacher zu merken als „ich war bei Faltung und CNNs".
+  ol.toc-ol {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+
+    > li > h2:first-child {
+      margin-top: 1.75rem;
+    }
+  }
+
+  ol.toc-seiten {
+    list-style: decimal;
+    padding-left: 1.8rem;
+    margin: 0;
+
+    > li {
+      padding: .45rem 0;
+      border-bottom: 1px solid var(--linie);
     }
 
-    h2 {
-        font-size: 27px;
-        margin-top: 20px;
-        margin-bottom: 10px;
-        font-family: inherit;
-        font-weight: 500;
-        line-height: 1.1;
-        color: inherit;
+    > li:last-child {
+      border-bottom: 0;
     }
 
-    #toc-toc {
-        padding-bottom: 9px;
-        margin: 40px 0 20px;
-        border-bottom: 1px solid #eee;
+    a {
+      font-size: 1.0625rem;
+      font-weight: 600;
     }
+  }
 
-    ol.toc-ol {
-        list-style: none;
-        padding-left: 0;
+  // Der Stand steht rechts und leise: er soll beim Ueberfliegen auffindbar sein, aber nicht mit
+  // dem Titel um Aufmerksamkeit ringen.
+  .toc-stand {
+    margin-left: .6rem;
+    color: var(--leise);
+    font-size: .95rem;
+    white-space: nowrap;   // „0 von 14 Aufgaben" bricht sonst auf dem Telefon mittendrin um
+  }
 
-        a {
-            line-height: 1.6;
-            font-size: 18px;
-        }
-    }
-}
+  // DIE KLAMMERN (18.11.2026). `(hier)` steht in derselben festen Schrift, in der der Grader
+  // seine Shapes druckt -- `Shape (), erwartet (5,)`. Das Motiv erfindet die Klammern nicht, es
+  // greift auf, was im Produkt ohnehin steht. Darum auch kein Kasten mehr drumherum: die
+  // Klammern sind die Form.
+  .toc-hier {
+    margin-left: .5rem;
+    font-family: var(--schrift-fest);
+    color: var(--marke-tief);
+    font-size: .9rem;
+    font-weight: 600;
+    letter-spacing: -.02em;
+  }
 
-.backend .container {
-  font-family: Ubuntu, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  // Hier stand `border: 2px solid white` als Inline-Stil im JSX -- ein Rest des dunklen Themes,
+  // auf heller Flaeche unsichtbar. Die aktuelle Seite wird jetzt ueber die Zeile markiert.
+  .toc-aktuell {
+    background: var(--flaeche);
+    border-radius: .3rem;
+    margin: 0 -.5rem;
+    padding-left: .5rem;
+    padding-right: .5rem;
+  }
 }

@@ -1,0 +1,7 @@
+/* Absichtlich leer (Abhängigkeitsabbau, Stufe Q, 18.11.2026).
+
+   `src/App.js` schreibt `import "react-toggle/style.css"`, und das ist eine Upstream-Zeile, die
+   unangetastet bleiben soll. Das Paket selbst ist aber aus `package.json` -- es sperrte React 19 --
+   und sein Schalter ist durch `src/toggle_aus.jsx` ersetzt, dessen Aussehen in `css/main.scss`
+   steht. Die Umleitung in `vite.config.js` zeigt deshalb hierher: eine leere Datei ist die
+   ehrlichste Antwort auf einen Import, der nichts mehr zu laden hat. */

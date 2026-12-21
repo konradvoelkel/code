@@ -1,0 +1,928 @@
+{
+ "backend": "torch 2.15.0+cpu",
+ "python": "3.14.6",
+ "platform": "linux",
+ "sekunden": 2.531704737994005,
+ "ergebnisse": [
+  {
+   "id": "0.1",
+   "welt": "0 Vektoren",
+   "titel": "Hadamard-Produkt",
+   "status": "ok",
+   "sekunden": 0.00020509399473667145,
+   "fehler": ""
+  },
+  {
+   "id": "0.2",
+   "welt": "0 Vektoren",
+   "titel": "Skalarprodukt entlang der ersten Achse",
+   "status": "ok",
+   "sekunden": 0.00019871100084856153,
+   "fehler": ""
+  },
+  {
+   "id": "0.3",
+   "welt": "0 Vektoren",
+   "titel": "Orthogonalitätstest",
+   "status": "ok",
+   "sekunden": 0.00021623499924317002,
+   "fehler": ""
+  },
+  {
+   "id": "0.4",
+   "welt": "0 Vektoren",
+   "titel": "Einen orthogonalen Vektor finden",
+   "status": "ok",
+   "sekunden": 0.00022526101383846253,
+   "fehler": ""
+  },
+  {
+   "id": "0.5",
+   "welt": "0 Vektoren",
+   "titel": "Länge und Normalisierung",
+   "status": "ok",
+   "sekunden": 0.00019032599811907858,
+   "fehler": ""
+  },
+  {
+   "id": "0.6",
+   "welt": "0 Vektoren",
+   "titel": "Winkel zwischen zwei Vektoren",
+   "status": "ok",
+   "sekunden": 8.143199374899268e-05,
+   "fehler": ""
+  },
+  {
+   "id": "0.7",
+   "welt": "0 Vektoren",
+   "titel": "Projektion auf eine Gerade",
+   "status": "ok",
+   "sekunden": 0.00015451900253538042,
+   "fehler": ""
+  },
+  {
+   "id": "0.8",
+   "welt": "0 Vektoren",
+   "titel": "Aktivierungen und Abstände zur Entscheidungsgrenze",
+   "status": "ok",
+   "sekunden": 0.0002947920002043247,
+   "fehler": ""
+  },
+  {
+   "id": "0.9",
+   "welt": "0 Vektoren",
+   "titel": "Zufällige Punkte in der Ebene",
+   "status": "ok",
+   "sekunden": 0.000204462994588539,
+   "fehler": ""
+  },
+  {
+   "id": "0.10",
+   "welt": "0 Vektoren",
+   "titel": "Skalarprodukt ohne fertige Methoden",
+   "status": "ok",
+   "sekunden": 0.00012473399692680687,
+   "fehler": ""
+  },
+  {
+   "id": "1.1",
+   "welt": "1 Tensoren",
+   "titel": "Tensor erzeugen: Shape, Stufe, dtype",
+   "status": "ok",
+   "sekunden": 0.00011130800703540444,
+   "fehler": ""
+  },
+  {
+   "id": "1.2",
+   "welt": "1 Tensoren",
+   "titel": "Shapes vorhersagen: Matrixprodukt, Reduktion, unsqueeze, Broadcasting",
+   "status": "ok",
+   "sekunden": 8.93179967533797e-05,
+   "fehler": ""
+  },
+  {
+   "id": "1.3",
+   "welt": "1 Tensoren",
+   "titel": "Bildbatch in (N, C, H, W) und Flatten",
+   "status": "ok",
+   "sekunden": 0.0002278660103911534,
+   "fehler": ""
+  },
+  {
+   "id": "1.4",
+   "welt": "1 Tensoren",
+   "titel": "reshape mit −1",
+   "status": "ok",
+   "sekunden": 0.0001487989939050749,
+   "fehler": ""
+  },
+  {
+   "id": "1.5",
+   "welt": "1 Tensoren",
+   "titel": "Broadcasting: Additionstabelle",
+   "status": "ok",
+   "sekunden": 0.00011172999802511185,
+   "fehler": ""
+  },
+  {
+   "id": "1.6",
+   "welt": "1 Tensoren",
+   "titel": "Standardisieren per Broadcasting",
+   "status": "ok",
+   "sekunden": 0.0001677839900366962,
+   "fehler": ""
+  },
+  {
+   "id": "1.7",
+   "welt": "1 Tensoren",
+   "titel": "Spur und tr(AB) = tr(BA)",
+   "status": "ok",
+   "sekunden": 0.00020337000023573637,
+   "fehler": ""
+  },
+  {
+   "id": "1.8",
+   "welt": "1 Tensoren",
+   "titel": "Indexierung und Slicing",
+   "status": "ok",
+   "sekunden": 0.00022561299556400627,
+   "fehler": ""
+  },
+  {
+   "id": "1.9",
+   "welt": "1 Tensoren",
+   "titel": "Negative Einträge auf 0 setzen (Maske)",
+   "status": "ok",
+   "sekunden": 0.0001372869883198291,
+   "fehler": ""
+  },
+  {
+   "id": "1.10",
+   "welt": "1 Tensoren",
+   "titel": "Einträge zuweisen (in-place)",
+   "status": "ok",
+   "sekunden": 0.00011525599984452128,
+   "fehler": ""
+  },
+  {
+   "id": "1.11",
+   "welt": "1 Tensoren",
+   "titel": "Klassenvorhersage per argmax",
+   "status": "ok",
+   "sekunden": 7.55709916120395e-05,
+   "fehler": ""
+  },
+  {
+   "id": "1.12",
+   "welt": "1 Tensoren",
+   "titel": "One-Hot-Kodierung",
+   "status": "ok",
+   "sekunden": 0.0001296720001846552,
+   "fehler": ""
+  },
+  {
+   "id": "1.13",
+   "welt": "1 Tensoren",
+   "titel": "Kosinus-Ähnlichkeitsmatrix eines Batches",
+   "status": "ok",
+   "sekunden": 0.00011224999616388232,
+   "fehler": ""
+  },
+  {
+   "id": "1.14",
+   "welt": "1 Tensoren",
+   "titel": "from_numpy teilt den Speicher",
+   "status": "ok",
+   "sekunden": 0.00198294100118801,
+   "fehler": ""
+  },
+  {
+   "id": "1.15",
+   "welt": "1 Tensoren",
+   "titel": "Tensoren stapeln und verketten",
+   "status": "ok",
+   "sekunden": 0.00015991899999789894,
+   "fehler": ""
+  },
+  {
+   "id": "1.16",
+   "welt": "1 Tensoren",
+   "titel": "Achsen vertauschen: (N, H, W, C) → (N, C, H, W)",
+   "status": "ok",
+   "sekunden": 6.999100151006132e-05,
+   "fehler": ""
+  },
+  {
+   "id": "2.1",
+   "welt": "2 Perzeptron",
+   "titel": "Heaviside-Funktion",
+   "status": "ok",
+   "sekunden": 9.192200377583504e-05,
+   "fehler": ""
+  },
+  {
+   "id": "2.2",
+   "welt": "2 Perzeptron",
+   "titel": "Perzeptron-Inferenz mit Bias-Trick",
+   "status": "ok",
+   "sekunden": 0.00018166999507229775,
+   "fehler": ""
+  },
+  {
+   "id": "2.3",
+   "welt": "2 Perzeptron",
+   "titel": "perceptron_loss: Anzahl Fehlklassifikationen",
+   "status": "ok",
+   "sekunden": 0.00011811101285275072,
+   "fehler": ""
+  },
+  {
+   "id": "2.4",
+   "welt": "2 Perzeptron",
+   "titel": "Ein Schritt der Perzeptronregel",
+   "status": "ok",
+   "sekunden": 0.00014838800416328013,
+   "fehler": ""
+  },
+  {
+   "id": "2.5",
+   "welt": "2 Perzeptron",
+   "titel": "Wie viele Updates bis zur richtigen Klasse?",
+   "status": "ok",
+   "sekunden": 9.514900739304721e-05,
+   "fehler": ""
+  },
+  {
+   "id": "2.6",
+   "welt": "2 Perzeptron",
+   "titel": "Perzeptron trainieren (Einzelupdates)",
+   "status": "ok",
+   "sekunden": 0.0005042639968451113,
+   "fehler": ""
+  },
+  {
+   "id": "2.7",
+   "welt": "2 Perzeptron",
+   "titel": "Perzeptron im Batch: alle Updates einer Epoche auf einmal",
+   "status": "ok",
+   "sekunden": 0.0007738779968349263,
+   "fehler": ""
+  },
+  {
+   "id": "2.8",
+   "welt": "2 Perzeptron",
+   "titel": "Iris: setosa gegen versicolor",
+   "status": "ok",
+   "sekunden": 0.0013661370030604303,
+   "fehler": ""
+  },
+  {
+   "id": "2.9",
+   "welt": "2 Perzeptron",
+   "titel": "Perzeptron auf make_moons",
+   "status": "ok",
+   "sekunden": 0.0016144119872478768,
+   "fehler": ""
+  },
+  {
+   "id": "2.10",
+   "welt": "2 Perzeptron",
+   "titel": "AND und NAND als Perzeptron",
+   "status": "ok",
+   "sekunden": 0.00013466199743561447,
+   "fehler": ""
+  },
+  {
+   "id": "2.11",
+   "welt": "2 Perzeptron",
+   "titel": "Entscheidungsgrenze: Gitter klassifizieren",
+   "status": "ok",
+   "sekunden": 0.00028748800104949623,
+   "fehler": ""
+  },
+  {
+   "id": "3.1",
+   "welt": "3 Logistische Regression & Loss",
+   "titel": "Sigmoid selbst implementieren",
+   "status": "ok",
+   "sekunden": 0.00017737199959810823,
+   "fehler": ""
+  },
+  {
+   "id": "3.2",
+   "welt": "3 Logistische Regression & Loss",
+   "titel": "Symmetrie σ(−x) = 1 − σ(x)",
+   "status": "ok",
+   "sekunden": 0.00011178899148944765,
+   "fehler": ""
+  },
+  {
+   "id": "3.3",
+   "welt": "3 Logistische Regression & Loss",
+   "titel": "σ′(x) = σ(x)σ(−x) per Autograd",
+   "status": "ok",
+   "sekunden": 0.0052161320054437965,
+   "fehler": ""
+  },
+  {
+   "id": "3.4",
+   "welt": "3 Logistische Regression & Loss",
+   "titel": "Softmax implementieren",
+   "status": "ok",
+   "sekunden": 0.0001209659967571497,
+   "fehler": ""
+  },
+  {
+   "id": "3.5",
+   "welt": "3 Logistische Regression & Loss",
+   "titel": "Numerisch stabile Softmax",
+   "status": "ok",
+   "sekunden": 0.00012671700096689165,
+   "fehler": ""
+  },
+  {
+   "id": "3.6",
+   "welt": "3 Logistische Regression & Loss",
+   "titel": "Binäre Softmax ist Sigmoid",
+   "status": "ok",
+   "sekunden": 0.0006304200069280341,
+   "fehler": ""
+  },
+  {
+   "id": "3.7",
+   "welt": "3 Logistische Regression & Loss",
+   "titel": "BCE, Entropie und KL-Divergenz",
+   "status": "ok",
+   "sekunden": 0.00019170799350831658,
+   "fehler": ""
+  },
+  {
+   "id": "3.8",
+   "welt": "3 Logistische Regression & Loss",
+   "titel": "Binäre Kreuzentropie über einen Batch",
+   "status": "ok",
+   "sekunden": 0.0002446769940434024,
+   "fehler": ""
+  },
+  {
+   "id": "3.9",
+   "welt": "3 Logistische Regression & Loss",
+   "titel": "Kreuzentropie mit Logits (mehrere Klassen)",
+   "status": "ok",
+   "sekunden": 0.00029968100716359913,
+   "fehler": ""
+  },
+  {
+   "id": "3.10",
+   "welt": "3 Logistische Regression & Loss",
+   "titel": "Gradient der BCE nach dem Logit: σ(z) − y",
+   "status": "ok",
+   "sekunden": 0.00022802599414717406,
+   "fehler": ""
+  },
+  {
+   "id": "3.11",
+   "welt": "3 Logistische Regression & Loss",
+   "titel": "Logistische Regression mit der Updateregel",
+   "status": "ok",
+   "sekunden": 0.001445154004613869,
+   "fehler": ""
+  },
+  {
+   "id": "3.12",
+   "welt": "3 Logistische Regression & Loss",
+   "titel": "Precision und Recall",
+   "status": "ok",
+   "sekunden": 9.216299804393202e-05,
+   "fehler": ""
+  },
+  {
+   "id": "3.13",
+   "welt": "3 Logistische Regression & Loss",
+   "titel": "Odds und Logit als Umkehrung der Sigmoide",
+   "status": "ok",
+   "sekunden": 0.00010747100168373436,
+   "fehler": ""
+  },
+  {
+   "id": "4.1",
+   "welt": "4 Gradienten & Autograd",
+   "titel": "Gradient von L(w) = (1 − w·x)² per Autograd",
+   "status": "ok",
+   "sekunden": 0.0002193100081058219,
+   "fehler": ""
+  },
+  {
+   "id": "4.2",
+   "welt": "4 Gradienten & Autograd",
+   "titel": "Finite Differenzen gegen Autograd",
+   "status": "ok",
+   "sekunden": 0.0002276559971505776,
+   "fehler": ""
+  },
+  {
+   "id": "4.3",
+   "welt": "4 Gradienten & Autograd",
+   "titel": "Ein Gradientenschritt landet im Minimum",
+   "status": "ok",
+   "sekunden": 0.0002224260097136721,
+   "fehler": ""
+  },
+  {
+   "id": "4.4",
+   "welt": "4 Gradienten & Autograd",
+   "titel": "Schwache Ableitung von ReLU und Betrag",
+   "status": "ok",
+   "sekunden": 0.00022838701261207461,
+   "fehler": ""
+  },
+  {
+   "id": "4.5",
+   "welt": "4 Gradienten & Autograd",
+   "titel": "Perzeptron-Loss und sein Gradient",
+   "status": "ok",
+   "sekunden": 0.0002272950077895075,
+   "fehler": ""
+  },
+  {
+   "id": "4.6",
+   "welt": "4 Gradienten & Autograd",
+   "titel": "Backprop durch zwei ReLU-Neuronen",
+   "status": "ok",
+   "sekunden": 0.00035661700530909,
+   "fehler": ""
+  },
+  {
+   "id": "4.7",
+   "welt": "4 Gradienten & Autograd",
+   "titel": "Mini-Netz: Forward, Backward, SGD-Schritt",
+   "status": "ok",
+   "sekunden": 0.0002701759949559346,
+   "fehler": ""
+  },
+  {
+   "id": "4.8",
+   "welt": "4 Gradienten & Autograd",
+   "titel": "Einfrieren eines Parameters",
+   "status": "ok",
+   "sekunden": 0.00015684400568716228,
+   "fehler": ""
+  },
+  {
+   "id": "4.9",
+   "welt": "4 Gradienten & Autograd",
+   "titel": "Geteilte Gewichte: Gradienten addieren sich",
+   "status": "ok",
+   "sekunden": 0.0002115259994752705,
+   "fehler": ""
+  },
+  {
+   "id": "4.10",
+   "welt": "4 Gradienten & Autograd",
+   "titel": "Gradienten akkumulieren und zurücksetzen",
+   "status": "ok",
+   "sekunden": 0.0002714180009206757,
+   "fehler": ""
+  },
+  {
+   "id": "4.11",
+   "welt": "4 Gradienten & Autograd",
+   "titel": "Gradient und Richtungsableitung der Eierkartonfläche",
+   "status": "ok",
+   "sekunden": 0.00023956899531185627,
+   "fehler": ""
+  },
+  {
+   "id": "4.12",
+   "welt": "4 Gradienten & Autograd",
+   "titel": "Jacobi-Matrix der Softmax",
+   "status": "ok",
+   "sekunden": 0.00034281199623364955,
+   "fehler": ""
+  },
+  {
+   "id": "4.13",
+   "welt": "4 Gradienten & Autograd",
+   "titel": "Totes ReLU-Neuron",
+   "status": "ok",
+   "sekunden": 0.0002194400003645569,
+   "fehler": ""
+  },
+  {
+   "id": "4.14",
+   "welt": "4 Gradienten & Autograd",
+   "titel": "Kettenregel prüfen: d/dx sin(x²)",
+   "status": "ok",
+   "sekunden": 0.00014247700164560229,
+   "fehler": ""
+  },
+  {
+   "id": "4.15",
+   "welt": "4 Gradienten & Autograd",
+   "titel": "Den Berechnungsgraphen ablaufen (grad_fn)",
+   "status": "ok",
+   "sekunden": 0.0001514530013082549,
+   "fehler": ""
+  },
+  {
+   "id": "5.1",
+   "welt": "5 Aktivierungen & Netze von Hand",
+   "titel": "Aktivierungsfunktionen selbst bauen",
+   "status": "ok",
+   "sekunden": 0.0003884269972331822,
+   "fehler": ""
+  },
+  {
+   "id": "5.2",
+   "welt": "5 Aktivierungen & Netze von Hand",
+   "titel": "Betrag aus zwei ReLUs",
+   "status": "ok",
+   "sekunden": 9.702100942377001e-05,
+   "fehler": ""
+  },
+  {
+   "id": "5.3",
+   "welt": "5 Aktivierungen & Netze von Hand",
+   "titel": "XOR mit zwei Schichten von Hand",
+   "status": "ok",
+   "sekunden": 0.00019532498845364898,
+   "fehler": ""
+  },
+  {
+   "id": "5.4",
+   "welt": "5 Aktivierungen & Netze von Hand",
+   "titel": "x² stückweise linear aus ReLUs",
+   "status": "ok",
+   "sekunden": 0.00018779200036078691,
+   "fehler": ""
+  },
+  {
+   "id": "5.5",
+   "welt": "5 Aktivierungen & Netze von Hand",
+   "titel": "Produkt über die Polarisationsidentität",
+   "status": "ok",
+   "sekunden": 0.00012469300418160856,
+   "fehler": ""
+  },
+  {
+   "id": "5.6",
+   "welt": "5 Aktivierungen & Netze von Hand",
+   "titel": "Rechteckfunktion aus zwei steilen Sigmoiden",
+   "status": "ok",
+   "sekunden": 0.00019356299890205264,
+   "fehler": ""
+  },
+  {
+   "id": "5.7",
+   "welt": "5 Aktivierungen & Netze von Hand",
+   "titel": "Dreieck und Trapez aus ReLUs",
+   "status": "ok",
+   "sekunden": 0.00029103399720042944,
+   "fehler": ""
+  },
+  {
+   "id": "5.8",
+   "welt": "5 Aktivierungen & Netze von Hand",
+   "titel": "Interpolation mit minimaler Norm",
+   "status": "ok",
+   "sekunden": 0.000425085992901586,
+   "fehler": ""
+  },
+  {
+   "id": "6.1",
+   "welt": "6 Training & Optimierer",
+   "titel": "Lineare Schicht: Shape und Parameterzahl",
+   "status": "ok",
+   "sekunden": 0.0003384529991308227,
+   "fehler": ""
+  },
+  {
+   "id": "6.2",
+   "welt": "6 Training & Optimierer",
+   "titel": "Lineare Regression per Gradientenabstieg (von Hand)",
+   "status": "ok",
+   "sekunden": 0.004544835988781415,
+   "fehler": ""
+  },
+  {
+   "id": "6.3",
+   "welt": "6 Training & Optimierer",
+   "titel": "Dasselbe mit einem Optimizer",
+   "status": "ok",
+   "sekunden": 2.418178588995943,
+   "fehler": ""
+  },
+  {
+   "id": "6.4",
+   "welt": "6 Training & Optimierer",
+   "titel": "SGD gegen Momentum im flachen Tal",
+   "status": "ok",
+   "sekunden": 0.0005440280074253678,
+   "fehler": ""
+  },
+  {
+   "id": "6.5",
+   "welt": "6 Training & Optimierer",
+   "titel": "Ein Adam-Schritt nachgerechnet",
+   "status": "ok",
+   "sekunden": 0.0003685489937197417,
+   "fehler": ""
+  },
+  {
+   "id": "6.6",
+   "welt": "6 Training & Optimierer",
+   "titel": "MLP lernt XOR",
+   "status": "ok",
+   "sekunden": 0.016300766001222655,
+   "fehler": ""
+  },
+  {
+   "id": "6.7",
+   "welt": "6 Training & Optimierer",
+   "titel": "MLP auf make_moons (Mini-Batches)",
+   "status": "ok",
+   "sekunden": 0.021029734998592176,
+   "fehler": ""
+  },
+  {
+   "id": "6.8",
+   "welt": "6 Training & Optimierer",
+   "titel": "Batches zählen: der letzte darf kleiner sein",
+   "status": "ok",
+   "sekunden": 0.00030791599419899285,
+   "fehler": ""
+  },
+  {
+   "id": "6.9",
+   "welt": "6 Training & Optimierer",
+   "titel": "Parameter eines Autoencoders zählen",
+   "status": "ok",
+   "sekunden": 0.0008535780070815235,
+   "fehler": ""
+  },
+  {
+   "id": "6.10",
+   "welt": "6 Training & Optimierer",
+   "titel": "Dropout nur im Training",
+   "status": "ok",
+   "sekunden": 0.0002544559974921867,
+   "fehler": ""
+  },
+  {
+   "id": "6.11",
+   "welt": "6 Training & Optimierer",
+   "titel": "Zu große Lernrate divergiert",
+   "status": "ok",
+   "sekunden": 0.0016567909915465862,
+   "fehler": ""
+  },
+  {
+   "id": "6.12",
+   "welt": "6 Training & Optimierer",
+   "titel": "Universelle Approximation: sin(x) mit einer versteckten Schicht",
+   "status": "ok",
+   "sekunden": 0.014296634995844215,
+   "fehler": ""
+  },
+  {
+   "id": "7.1",
+   "welt": "7 Faltung & CNN",
+   "titel": "1D-Faltung von Hand und mit conv",
+   "status": "ok",
+   "sekunden": 0.000327303001540713,
+   "fehler": ""
+  },
+  {
+   "id": "7.2",
+   "welt": "7 Faltung & CNN",
+   "titel": "Max- und Average-Pooling (Binning)",
+   "status": "ok",
+   "sekunden": 0.00020392201258800924,
+   "fehler": ""
+  },
+  {
+   "id": "7.3",
+   "welt": "7 Faltung & CNN",
+   "titel": "Shape-Rechnung durch ein kleines CNN",
+   "status": "ok",
+   "sekunden": 0.0014846179983578622,
+   "fehler": ""
+  },
+  {
+   "id": "7.4",
+   "welt": "7 Faltung & CNN",
+   "titel": "Ausgabegröße ⌊(n + 2p − k)/s⌋ + 1",
+   "status": "ok",
+   "sekunden": 0.0007674869993934408,
+   "fehler": ""
+  },
+  {
+   "id": "7.5",
+   "welt": "7 Faltung & CNN",
+   "titel": "Gauß-Weichzeichner für eine Zeitreihe",
+   "status": "ok",
+   "sekunden": 0.0003234350006096065,
+   "fehler": ""
+  },
+  {
+   "id": "7.6",
+   "welt": "7 Faltung & CNN",
+   "titel": "Kantenfilter auf einem kleinen Bild",
+   "status": "ok",
+   "sekunden": 0.00022884800273459405,
+   "fehler": ""
+  },
+  {
+   "id": "7.7",
+   "welt": "7 Faltung & CNN",
+   "titel": "Kleines CNN: Forward und Backward",
+   "status": "ok",
+   "sekunden": 0.0012188110122224316,
+   "fehler": ""
+  },
+  {
+   "id": "7.8",
+   "welt": "7 Faltung & CNN",
+   "titel": "Parameter: Faltung gegen voll verbundene Schicht",
+   "status": "ok",
+   "sekunden": 0.00018862300203181803,
+   "fehler": ""
+  },
+  {
+   "id": "8.1",
+   "welt": "8 Representation Learning",
+   "titel": "Autoencoder mit Flaschenhals trainieren",
+   "status": "ok",
+   "sekunden": 0.00728522299323231,
+   "fehler": ""
+  },
+  {
+   "id": "8.2",
+   "welt": "8 Representation Learning",
+   "titel": "Denoising: wohin gehört das Rauschen?",
+   "status": "ok",
+   "sekunden": 0.00016561000666115433,
+   "fehler": ""
+  },
+  {
+   "id": "8.3",
+   "welt": "8 Representation Learning",
+   "titel": "KL-Term des VAE",
+   "status": "ok",
+   "sekunden": 0.0003395259991521016,
+   "fehler": ""
+  },
+  {
+   "id": "8.4",
+   "welt": "8 Representation Learning",
+   "titel": "Reparametrisierungstrick",
+   "status": "ok",
+   "sekunden": 0.00018464600725565106,
+   "fehler": ""
+  },
+  {
+   "id": "8.5",
+   "welt": "8 Representation Learning",
+   "titel": "Skip-gram-Paare erzeugen",
+   "status": "ok",
+   "sekunden": 0.00015240500215440989,
+   "fehler": ""
+  },
+  {
+   "id": "8.6",
+   "welt": "8 Representation Learning",
+   "titel": "Embedding = One-Hot × Gewichtsmatrix",
+   "status": "ok",
+   "sekunden": 0.00026944500859826803,
+   "fehler": ""
+  },
+  {
+   "id": "8.7",
+   "welt": "8 Representation Learning",
+   "titel": "Wortarithmetik: Kosinus gegen euklidisch",
+   "status": "ok",
+   "sekunden": 0.0002479639952071011,
+   "fehler": ""
+  },
+  {
+   "id": "8.8",
+   "welt": "8 Representation Learning",
+   "titel": "Lineare Interpolation im latenten Raum",
+   "status": "ok",
+   "sekunden": 0.00010119900980498642,
+   "fehler": ""
+  },
+  {
+   "id": "8.9",
+   "welt": "8 Representation Learning",
+   "titel": "Message Passing auf einem Graphen",
+   "status": "ok",
+   "sekunden": 0.00012054499529767781,
+   "fehler": ""
+  },
+  {
+   "id": "9.1",
+   "welt": "9 Sequenzen & Attention",
+   "titel": "Wie lange erinnert sich ein RNN?",
+   "status": "ok",
+   "sekunden": 0.00024598100571893156,
+   "fehler": ""
+  },
+  {
+   "id": "9.2",
+   "welt": "9 Sequenzen & Attention",
+   "titel": "RNN-Zelle für einen Batch von Sequenzen",
+   "status": "ok",
+   "sekunden": 0.00017087000014726073,
+   "fehler": ""
+  },
+  {
+   "id": "9.3",
+   "welt": "9 Sequenzen & Attention",
+   "titel": "Eine LSTM-Zelle selbst schreiben",
+   "status": "ok",
+   "sekunden": 0.0003084070049226284,
+   "fehler": ""
+  },
+  {
+   "id": "9.4",
+   "welt": "9 Sequenzen & Attention",
+   "titel": "Attention-Gewichte von Hand",
+   "status": "ok",
+   "sekunden": 0.00012964299821760505,
+   "fehler": ""
+  },
+  {
+   "id": "9.5",
+   "welt": "9 Sequenzen & Attention",
+   "titel": "Scaled Dot-Product Attention",
+   "status": "ok",
+   "sekunden": 0.0002663280029082671,
+   "fehler": ""
+  },
+  {
+   "id": "9.6",
+   "welt": "9 Sequenzen & Attention",
+   "titel": "Kausale Maske",
+   "status": "ok",
+   "sekunden": 0.00017545900482218713,
+   "fehler": ""
+  },
+  {
+   "id": "9.7",
+   "welt": "9 Sequenzen & Attention",
+   "titel": "Sinusförmige Positionsembeddings",
+   "status": "ok",
+   "sekunden": 0.00020769900584127754,
+   "fehler": ""
+  },
+  {
+   "id": "10.1",
+   "welt": "10 GANs, Destillation, Adversarial",
+   "titel": "Softmax mit Temperatur",
+   "status": "ok",
+   "sekunden": 0.00011043700214941055,
+   "fehler": ""
+  },
+  {
+   "id": "10.2",
+   "welt": "10 GANs, Destillation, Adversarial",
+   "titel": "Distillation Loss",
+   "status": "ok",
+   "sekunden": 0.00024387599842157215,
+   "fehler": ""
+  },
+  {
+   "id": "10.3",
+   "welt": "10 GANs, Destillation, Adversarial",
+   "titel": "FGSM mit gegebenem Gradienten",
+   "status": "ok",
+   "sekunden": 0.00011132900544907898,
+   "fehler": ""
+  },
+  {
+   "id": "10.4",
+   "welt": "10 GANs, Destillation, Adversarial",
+   "titel": "FGSM per Autograd auf einem Klassifikator",
+   "status": "ok",
+   "sekunden": 0.0002999519929289818,
+   "fehler": ""
+  },
+  {
+   "id": "10.5",
+   "welt": "10 GANs, Destillation, Adversarial",
+   "titel": "GAN-Losses aus Diskriminator-Ausgaben",
+   "status": "ok",
+   "sekunden": 0.00018671900033950806,
+   "fehler": ""
+  },
+  {
+   "id": "10.6",
+   "welt": "10 GANs, Destillation, Adversarial",
+   "titel": "GAN-Schritt: detach trennt Generator und Diskriminator",
+   "status": "ok",
+   "sekunden": 0.001336490997346118,
+   "fehler": ""
+  }
+ ]
+}

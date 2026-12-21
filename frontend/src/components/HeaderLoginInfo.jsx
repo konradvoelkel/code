@@ -1,9 +1,16 @@
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faUser} from "@fortawesome/free-solid-svg-icons";
+import {FontAwesomeIcon} from "../Symbol";
+import {faUser} from "../symbole";
 import StyledFirebaseAuth from "react-firebaseui/StyledFirebaseAuth";
-import firebase from "firebase";
+// EiDL: `from "firebase"` zog das *ganze* SDK in das Bundle -- Firestore, Functions, Storage,
+// Performance, App-Check und die Realtime Database, die diese Seite nie anfasst. Gebraucht wird
+// hier nur `firebase.auth` (EmailAuthProvider und `firebase.auth()` unten), und genau so
+// importiert es `book/store.js` auch. Gemessen am 15.11.2026: Firebase war mit 452 von 764
+// Modulen und 56 % des Quelltexts die Mehrheit des ausgelieferten Bundles -- bei
+// abgeschaltetem Firebase. So seit Stufe C des Abhängigkeitsabbaus.
+import firebase from "firebase/app";
+import "firebase/auth";
 import {disableLogin, updateDatabase, updateUserData} from "../book/store";
-import Popup from "reactjs-popup";
+import {FensterKnopf} from "../Fenster";
 import terms from "../terms.json"
 
 const HeaderLoginInfo = ({ email }) => {
@@ -12,13 +19,13 @@ const HeaderLoginInfo = ({ email }) => {
   }
   return email ?
     <><FontAwesomeIcon icon={faUser}/> {email}</> :
-    <Popup
-      trigger={
-      <button className="btn btn-primary">
-        <FontAwesomeIcon icon={faUser}/> {terms.login_or_sign_up}
-      </button>
-    }
-    modal
+    // Seit dem 22.11.2026 ein `<dialog>` (Fenster.jsx); ausgeliefert ist die Anmeldung nicht.
+    <FensterKnopf
+      knopf={(oeffnen) =>
+        <button type="button" className="btn btn-primary" onClick={oeffnen}>
+          <FontAwesomeIcon icon={faUser}/> {terms.login_or_sign_up}
+        </button>}
+      label={terms.login_or_sign_up}
   >
     {close =>
       <StyledFirebaseAuth
@@ -61,7 +68,7 @@ const HeaderLoginInfo = ({ email }) => {
         firebaseAuth={firebase.auth()}
       />
     }
-  </Popup>
+  </FensterKnopf>
 }
 
 export default HeaderLoginInfo;

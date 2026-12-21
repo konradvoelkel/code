@@ -16,9 +16,24 @@ class EnhancedRunner(PyodideRunner):
                 import core.runner.snoop  # noqa # set up internal_directories
             super().execute(code_obj, mode=mode, snoop_config={"color": True})
 
+    def pre_run(self, source_code, mode="exec", top_level_await=False):
+        self.console.abbruch = None
+        return super().pre_run(source_code, mode=mode, top_level_await=top_level_await)
+
     def serialize_traceback(self, exc):
         if isinstance(exc, KeyboardInterrupt):
             raise
+
+        # Fuer den Grader: das Programm ist abgebrochen, und wo. Ohne das meldete er danach
+        # „Variable `h` fehlt" mit dem Tipp zur Gross- und Kleinschreibung -- in Strang A, Runde 2
+        # (19.11.2026) dreimal unabhaengig, jedes Mal nach einem Absturz weiter oben.
+        zeile = None
+        tb = exc.__traceback__
+        while tb is not None:
+            if tb.tb_frame.f_code.co_filename == self.filename:
+                zeile = tb.tb_lineno
+            tb = tb.tb_next
+        self.console.abbruch = (type(exc).__name__, zeile)
 
         from .stack_data import format_traceback_stack_data, serializer
 

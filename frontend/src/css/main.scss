@@ -1,12 +1,18 @@
+// Die Farben stehen in `_marke.scss` -- der einzigen Quelle dafuer, aus der auch
+// `deploy/site_texte.py` die Startseite bedient. Warum es sie gibt, steht dort.
+@use "marke";
+
 .editor-buttons {
   position: fixed;
   left: 50vw;
   top: 1vh;
 }
 
+// Rechts 2vw wie links (`.book-container`) und wie die Luecke zwischen den Spalten (27.11.2026):
+// bei 1vw war der rechte Rand halb so breit wie der linke, 14 gegen 27 px bei 1366 px.
 .full-ide-button {
   position: fixed;
-  right: 1vw;
+  right: 2vw;
   top: 1vh;
   color: white;
 }
@@ -43,7 +49,7 @@
   }
 
   position: fixed;
-  right: 1vw;
+  right: 2vw;
   top: calc(1vh + 50px);
   bottom: 1vh;
 
@@ -71,8 +77,46 @@
 
 .markdown-body {
 
+  // Der Aufgabentitel ist seit dem 23.11.2026 eine Ueberschrift mit Anker (core/eidl_steps.py,
+  // erstes SEO-Audit, Befund 4); vorher stand er als fetter Absatz da. Er soll aussehen wie ein
+  // Titel und nicht wie ein Kapitelanfang: ohne die Linie und den grossen Abstand, die
+  // github-markdown-css jedem h2 gibt. Zwei Klassen, damit es gegen `.markdown-body h2` gewinnt.
+  h2.aufgabe-titel {
+    font-size: 1.25em;
+    margin: 0 0 .25em;
+    padding-bottom: 0;
+    border-bottom: 0;
+
+    // Die Nummer der Aufgabe vor dem Titel (27.11.2026): leiser als der Titel, Ziffern gleich breit.
+    .aufgabe-nr {
+      color: var(--leise);
+      font-variant-numeric: tabular-nums;
+      margin-right: .3em;
+    }
+  }
+
   code {
-    color: black;
+    // War `black`. Im dunklen Schema stand der Code im Fliesstext damit mit 1,15 : 1 auf dem
+    // dunklen Grund (gemessen von `barrierefreiheit.js` Punkt 13, 18.11.2026).
+    color: var(--tinte);
+  }
+
+  // Code im Fliesstext als `inline` und nicht als `inline-block` (github-markdown-css): mit dem
+  // Polster eines inline-block wurde jede Zeile mit Code hoeher als die anderen, und der
+  // Zeilenabstand des Absatzes flatterte (27.11.2026).
+  :not(pre) > code {
+    display: inline;
+    padding: .1em .35em;
+    // Ohne diese Zeile wuchs jede Zeile mit Code noch um 2,5 px: `code` bringt 22,5 px Zeilenhoehe
+    // in einen Absatz mit 24 px (drittes SEO-Audit, gemessen).
+    line-height: 1;
+  }
+
+  // Listen so eingerueckt wie auf den statischen Seiten (1.6em statt 2em; drittes SEO-Audit):
+  // dort stehen die Ziffern an der Textkante, hier standen die Punkte 14 px hinter der Linie.
+  ul,
+  ol {
+    padding-left: 1.6em;
   }
 
   pre {
@@ -85,7 +129,9 @@
     }
 
     code {
-      color: #f8f8f2;
+      // War #f8f8f2, Monokais helle Schrift fuer den dunklen Kasten. Der Kasten ist seit dem
+      // 18.11.2026 hell (`github-markdown.css`, `pygments.css`), also die Schrift dunkel.
+      color: var(--tinte);
     }
   }
 }
@@ -115,9 +161,10 @@
     }
 
     .click-to-expand {
-      background: #e1e1e1;
-      color: #2d2d2d;
-      border: 2px solid #1a3757;
+      // Die drei Werte waren #e1e1e1 / #2d2d2d / #1a3757; der Rahmen lag 43 Grad von der Marke.
+      background: var(--flaeche);
+      color: var(--tinte);
+      border: 2px solid var(--marke);
       font-weight: bold;
       padding: 5px 10px;
       border-radius: 20px;
@@ -165,79 +212,6 @@
   cursor: not-allowed;
 }
 
-.output-prediction {
-  opacity: 0;
-  cursor: pointer;
-  height: 0;
-  transition: all 1s linear;
-  overflow: hidden;
-
-  // Between firefox and chrome, one seems to only use padding,
-  // while the other only uses margin
-  padding-bottom: 6em;
-  margin-bottom: 6em;
-
-  &.show {
-    opacity: 1;
-  }
-
-  &.fading {
-    opacity: 0;
-  }
-
-  .prediction-choice {
-    // Center radio button vertically against multiline text
-    display: flex;
-    align-items: center;
-
-    margin: 5px;
-    padding: 8px 5px 8px 15px;
-    border-radius: 4px;
-    border: 2px #464f52 solid;
-
-    .prediction-label {
-      white-space: pre;
-      display: inline-block;
-      margin-left: 15px;
-    }
-
-    &.prediction-correct {
-      border: 2px #56ff94 solid;
-      background: #004200;
-    }
-
-    &.prediction-wrong {
-      border: 2px #ff0000 solid;
-      background: #660000;
-    }
-
-    &.prediction-selected {
-      border: 2px #0090ff solid;
-      background: #003866;
-    }
-  }
-
-  .submit-prediction {
-    position: fixed;
-    bottom: 2vh;
-    background:rgb(33, 33, 33);;
-    padding: 0.5em 0 0.5em 1em;
-    border: 2px #464f52 solid;
-    border-radius: 4px;
-    width: 40vw;
-
-    button {
-      margin-top: 0.5em;
-
-      &:disabled {
-        opacity: 1;
-        background: #1c58b1;
-        border-color: #1c58b1;
-      }
-    }
-  }
-}
-
 .tracebacks-container {
   .traceback {
     .traceback-frame {
@@ -274,7 +248,7 @@
 
       .traceback-lineno {
         background: #2F3129;
-        color: #8F908A;
+        color: #a9aaa3;  // war #8F908A, 4,10 : 1; jetzt 5,6 : 1
         min-width: 32px;
         padding-right: 11px;
         text-align: right;
@@ -288,7 +262,7 @@
   }
   .traceback-exception {
     font-size: 120%;
-    color: red;
+    color: var(--terminal-fehler);
     padding: 0.5em;
   }
 
@@ -297,25 +271,26 @@
   }
 }
 
-// override react-popup
-.custom-popup {
-  > .popup-content {
-    width: 0 !important;
-    height: 0 !important;
-    padding: 0 !important;
-    border: 0 !important;
-
-    .popup-arrow {
-      display: none;
-    }
-  }
-}
-
+// Bis zum 22.11.2026 stand hier `background: white` und `lightgray`: im Dunkelmodus erbte die
+// Schrift `--tinte` (fast weiss) und stand auf Weiss, rund 1,2 : 1 -- Menue und Einstellungen
+// waren unlesbar (Prüfung gegen Modern Web Guidance, Punkt 2).
 .my-popup-content {
-  background: white;
+  background: var(--karte);
+  color: var(--tinte);
   z-index: 2;
   padding: 1em;
-  border: solid 1px lightgray;
+  border: solid 1px var(--linie);
+}
+
+// Die Links im Menue („Impressum", „Datenschutz") sind `a.btn.btn-link`, und Bootstraps
+// `.btn{color:#212529}` schlaegt `a{color:var(--marke)}` weiter unten an Spezifitaet. Hell sah das
+// richtig aus, im Dunkeln stand fast Schwarz auf `--karte`: 1,06 : 1. Gefunden am 22.11.2026 von
+// `barrierefreiheit.js` Punkt 15, als die Probe das Menue zum ersten Mal offen sah. `--tinte` und
+// nicht `--marke`, damit sich hell nichts aendert.
+.btn-link,
+.btn-link:hover,
+.btn-link:focus {
+  color: var(--tinte);
 }
 
 .menu-popup {
@@ -340,6 +315,27 @@
 
 .hints-popup {
   user-select: none;
+}
+
+// Die modalen Fenster sind seit dem 22.11.2026 `<dialog>` (Fenster.jsx). Was `reactjs-popup`
+// selbst mitbrachte -- abgedunkelter Hintergrund, Mitte, Breite --, steht jetzt hier.
+.eidl-fenster {
+  @extend .my-popup-content;
+  max-inline-size: min(40rem, calc(100vw - 2 * var(--rand)));
+  max-block-size: calc(100dvh - 2 * var(--rand));
+  overflow: auto;
+  // Scrollen im Fenster soll nicht an die Seite dahinter weiterlaufen (Limited available; wo es
+  // fehlt, scrollt die Seite mit, und das ist alles).
+  overscroll-behavior: contain;
+
+  &::backdrop {
+    background: rgb(0 0 0 / 0.5);
+  }
+
+  .eidl-fenster-fuss {
+    margin: 1em 0 0;
+    text-align: end;
+  }
 }
 
 .settings-modal {
@@ -452,9 +448,12 @@
   }
 }
 
+// `lightyellow` (#ffffe0, 172 Grad von der Marke) war die einzige Farbe dieser Seite, die nur
+// fuer den Bruchteil einer Sekunde zu sehen ist -- und genau darum von jeder Messung am
+// gerenderten Dokument uebersehen wird. Gefunden im CSS-Inventar (`aus_einem_guss.js`, Punkt 4).
 @keyframes next-step-flash {
   0% {
-    background-color: lightyellow;
+    background-color: var(--flaeche);
   }
   100% {
     background-color: inherit;
@@ -468,21 +467,39 @@
 .assistant {
   margin-top: 1em;
 
+  // Eine innere Linie fuer alle Kaesten der Spalte (27.11.2026): Navigationsleiste, Codeblock und
+  // Aufklappleiste setzen ihren Inhalt 16 px hinter die aeussere Kante. Hier waren es 20 px fuer
+  // Pfeil und Inhalt und 52 px fuer die Beschriftung; der Rahmen der Karte (1 px) geht davon ab.
   .card-header {
-    padding: .75rem 3.25rem;
+    display: block;
+    padding: .75rem calc(3rem - 1px);
     background: rgba(0,0,0,0);
   }
 
+  // Seit dem 22.11.2026 ein `<button>` (collapsible_aus.jsx). Die ersten Zeilen nehmen ihm, was
+  // der Browser einem Knopf mitgibt, damit er aussieht wie die `<span>` vorher: volle Breite,
+  // linksbuendig, ohne Rahmen und Flaeche, Schrift von der Umgebung.
   .card__trigger {
+    display: block;
+    inline-size: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
     font-size: larger;
     position: relative;
 
     cursor: pointer;
-    background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.1));
-
-    :hover {
-      background: linear-gradient(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.15));
-    }
+    // Hier stand ein Verlauf aus Schwarz (`linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.1))`) und
+    // darunter ein zweiter fuer den Hover. Beide sind am 18.11.2026 entfallen, zugunsten einer
+    // echten Flaeche weiter unten bei „Die Marke auf der Kursseite": ein Verlauf aus Schwarz macht
+    // jede Flaeche grau, gleich welche Marke darueberliegt -- das war einer der Gruende, warum die
+    // Seite grau wirkte und der blaue Knopf allein im Raum stand.
+    //
+    // Der Hover stand ausserdem als `:hover` ohne `&` da, war also `.card__trigger :hover` und traf
+    // das *Kind* statt den Knopf. Das ist beim Ersetzen aufgefallen und nicht nachgebaut worden.
 
     // Font awesome icons
     svg {
@@ -492,9 +509,13 @@
     &:after {
       transform: translatey(-3px) rotate(180deg) scalex(1.2);
       font-family: 'Tahoma', sans-serif;
+      // Der zweite Wert hinter dem Schraegstrich ist der Alternativtext: leer, damit „^“ nicht
+      // zum Namen des Knopfs gehoert. Wer ihn nicht kennt (Baseline erst seit Juli 2024), nimmt
+      // die Zeile davor.
       content: '^';
+      content: '^' / '';
       position: absolute;
-      left: 20px;
+      left: calc(1rem - 1px);
       top: 12px;
       display: block;
       transition: transform 300ms;
@@ -506,4 +527,974 @@
       }
     }
   }
+}
+
+// Der Schalter in den Einstellungen (Entwicklermodus). Ersetzt die 141 Zeilen CSS von
+// `react-toggle`, das React 19 ausschliesst (Stufe Q, 18.11.2026): ein echtes Kontrollkaestchen,
+// unsichtbar darueber gelegt, darunter Bahn und Knopf.
+.eidl-toggle {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 24px;
+  vertical-align: middle;
+  margin-right: 0.5em;
+
+  &__kasten {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  &__bahn {
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    background: #4d4d4d;
+    transition: background 0.2s;
+  }
+
+  &__knopf {
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fafafa;
+    border: 1px solid #4d4d4d;
+    // `translate` statt `left`: verschoben wird dann nur die fertige Ebene, kein Layout
+    // (ui-behaviors/motion). Baseline seit 2022.
+    transition: translate 0.25s;
+  }
+
+  &--an &__bahn { background: var(--gelungen); }
+  &--an &__knopf { translate: 26px 0; }
+
+  &--aus { opacity: 0.5; }
+  &--aus &__kasten { cursor: not-allowed; }
+
+  &__kasten:focus-visible ~ &__bahn {
+    box-shadow: 0 0 2px 3px var(--marke);
+    // Im Modus „Erzwungene Farben" (Hoher Kontrast unter Windows) faellt `box-shadow` weg; der
+    // durchsichtige Umriss bekommt dort die Systemfarbe und wird sichtbar. Sonst sieht man ihn nicht.
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+  }
+}
+
+// Bestandener Schritt: ein bleibender Haken und die Hinweise, die vorher mit dem Schritt
+// verschwanden (Usability-Durchgang 001, Befund 7; umgesetzt 13.11.2026).
+// Der Hinweis ueber einer noch gesperrten Aufgabe, die ein Link geoeffnet hat (`CourseText`).
+.eidl-vorschau {
+  margin-block: .75rem;
+  padding: .75rem 1rem;
+  border-radius: 8px;
+  background: var(--flaeche);
+  border-left: 3px solid var(--marke);
+
+  p {
+    margin-bottom: .5rem;
+  }
+}
+
+// Der Knopf „Weiter zu 1.2 →“ unter der Auflösung (`PassedStep`, 27.11.2026).
+.eidl-weiter {
+  margin: .75rem 0 0;
+}
+
+.step-passed {
+  margin: 0.4em 0 0.9em;
+
+  .step-passed-badge {
+    color: var(--gelungen-text);
+    font-weight: 600;
+  }
+
+  .step-passed-hints {
+    margin-top: 0.3em;
+
+    > summary {
+      cursor: pointer;
+      color: var(--leise);
+      font-size: 0.9em;
+    }
+
+    .hint-body {
+      border-left: 3px solid var(--linie);
+      padding: 0.2em 0 0.2em 0.8em;
+      margin: 0.4em 0;
+    }
+  }
+}
+
+// Moderation (`?mod=1`, frontend/src/eidl/Moderation.js). Im Normalbetrieb rendert nichts davon,
+// deshalb steht hier nichts, was die Seite sonst beruehrt -- und genau deshalb hatte dieser Kasten
+// bis zum 18.11.2026 ein eigenes Olivgelb (#c8b560 / #6b5a14, 162 und 160 Grad von der Marke).
+// Was nie im Anfangszustand rendert, sieht eine Probe nicht, die eine Seite laedt und misst.
+//
+// Der Kasten soll sich weiter vom Aufgabentext abheben -- er traegt redaktionelle Angaben und
+// keinen Lehrstoff. Das macht jetzt der breite linke Rand und die Ueberschrift, nicht ein
+// eigener Farbton. Ein drittes Bedeutungspaar neben `--gelungen` und `--misslungen` waere fuer
+// ein internes Werkzeug zu viel.
+.mod-kasten {
+  border: 1px solid var(--linie);
+  border-left: 4px solid var(--marke);
+  background: var(--flaeche-leise);
+  border-radius: 3px;
+  padding: 0.5em 0.8em 0.7em;
+  margin: 0.6em 0 1em;
+
+  .mod-kopf {
+    font-weight: 600;
+    font-size: 0.9em;
+    color: var(--marke-tief);
+    margin-bottom: 0.4em;
+
+    .mod-quelle {
+      float: right;
+      font-weight: 400;
+      color: var(--leise);
+    }
+  }
+
+  .mod-feld {
+    margin: 0.5em 0;
+
+    .mod-name {
+      font-size: 0.85em;
+      color: var(--leise);
+      display: flex;
+      align-items: baseline;
+      gap: 0.6em;
+    }
+
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.95em;
+      line-height: 1.35;
+      padding: 0.3em 0.4em;
+      border: 1px solid var(--linie);
+      border-radius: 2px;
+      resize: vertical;
+    }
+
+    &.mod-geaendert textarea {
+      border-color: var(--marke);
+      background: var(--flaeche);
+    }
+  }
+
+  .mod-zurueck {
+    border: 0;
+    background: none;
+    padding: 0;
+    color: var(--marke);
+    font-size: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+}
+
+.mod-warnung {
+  color: var(--misslungen-text);
+  font-weight: 600;
+}
+
+.mod-leiste {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  background: var(--flaeche-leise);
+  border-top: 2px solid var(--marke);
+  padding: 0.5em 0.2em;
+  margin-top: 1em;
+
+  .mod-leiste-kopf {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    flex-wrap: wrap;
+  }
+
+  .mod-hinweis,
+  .mod-json p {
+    font-size: 0.85em;
+    color: var(--leise);
+    margin: 0.4em 0 0;
+  }
+
+  .mod-json {
+    margin-top: 0.5em;
+
+    > summary {
+      cursor: pointer;
+      font-size: 0.9em;
+    }
+
+    textarea {
+      width: 100%;
+      font-family: monospace;
+      font-size: 0.8em;
+    }
+  }
+}
+
+// Die Marke auf der Kursseite (EiDL, 18.11.2026). Bis hierher lief sie auf Bootstraps Blau,
+// waehrend Startseite, Impressum und Datenschutz auf der Familienfarbe lagen -- ein Produkt, zwei
+// Farbsysteme, 38 Grad auseinander. Gemessen war das Blau ausserdem die *einzige* bunte Farbe der
+// ganzen Seite (alles andere unter Chroma 0,02) und mit Chroma 0,182 anderthalbmal so gesaettigt
+// wie die Marke: ein Fremdkoerper allein im Raum. Die Token kommen aus `_marke.scss`.
+//
+// Angefasst wird hier und nicht in Bootstrap: `bootstrap-4.4.1.min.css` liegt als **gebaute**
+// Datei in `public/`, es gibt keine Variablen zu setzen. Ein Austausch von Bootstrap waere ein
+// eigenes Vorhaben; das hier ist eine Ueberschreibungsschicht, und sie nennt jede Stelle einzeln.
+//
+// Die Kontraste sind gerechnet, nicht geschaetzt (alle Werte gegen WCAG 2.1 AA, 4,5 : 1):
+//   weiss auf --marke        5,74      --marke auf --grund     5,74
+//   weiss auf --marke-tief   8,18      --marke auf --flaeche   4,92
+//   --tinte auf --flaeche   14,59      --leise auf --grund     6,87
+// Nachgemessen wird es trotzdem bei jedem Durchgang: `eidl/e2e/barrierefreiheit.js` Punkt 4.
+
+.btn-primary {
+  background-color: var(--marke);
+  border-color: var(--marke);
+
+  &:hover {
+    background-color: var(--marke-tief);
+    border-color: var(--marke-tief);
+  }
+
+  &:not(:disabled):not(.disabled):active,
+  &:not(:disabled):not(.disabled).active {
+    background-color: var(--marke-tief);
+    border-color: var(--marke-tief);
+  }
+
+  &:focus,
+  &.focus {
+    background-color: var(--marke-tief);
+    border-color: var(--marke-tief);
+    // Bootstraps Fokusring nimmt dieselbe Farbe halbdeckend. `color-mix` statt eines zweiten
+    // Tokens, damit der Ring der Marke folgt, auch wenn sie sich aendert.
+    box-shadow: 0 0 0 0.2rem color-mix(in oklab, var(--marke) 50%, transparent);
+  }
+}
+
+.btn-outline-secondary {
+  color: var(--marke);
+  border-color: var(--linie);
+
+  &:hover,
+  &:focus {
+    color: var(--grund);
+    background-color: var(--marke);
+    border-color: var(--marke);
+  }
+}
+
+// Die Ampel (18.11.2026, eine Runde nach der Marke). Sie war uebersehen worden, und *warum* sie
+// uebersehen wurde, ist der wichtigere Teil: `eidl/e2e/aus_einem_guss.js` laeuft ueber die Seite
+// in ihrem **Anfangszustand**, und `btn-success` erscheint erst, wenn eine Aufgabe sitzt
+// („Naechste Seite") oder etwas abzusenden ist. Eine Probe, die eine Seite laedt und misst, kann
+// keine Farbe sehen, die in einem Zustand lebt, den sie nie erreicht. Gefunden hat es der
+// Eigentuemer mit blossem Auge; nachgemessen wurde es dann im **ausgelieferten Stylesheet**, und
+// seitdem tut das auch die Probe (Punkt 4 dort: das CSS-Inventar).
+//
+// Gemessen war `btn-success` #28a745 = oklch(0.640 0.175 146.7), **148 Grad** von der Marke, und
+// `btn-danger` #dc3545 **86 Grad** -- beide deutlich satter als die Marke (0,119). Die Werte
+// kommen jetzt aus `_marke.scss` und tragen dort die Herleitung: gleiches Chroma, und die
+// Helligkeit je Ton so gerechnet, dass weisse Schrift darauf denselben Kontrast ergibt wie auf
+// der Marke (5,75 : 1 gegen 5,74 : 1).
+//
+// Die Farbe bleibt, weil sie hier **Bedeutung** traegt und nicht Schmuck ist. WCAG 1.4.1
+// verlangt nicht, auf Farbe zu verzichten, sondern sich nicht *allein* auf sie zu verlassen --
+// auf jedem dieser Knoepfe steht ein Wort, und an der bestandenen Aufgabe haengt ausserdem eine
+// Meldung an die Vorlesestimme (`Vorlesemeldung` in `App.js`).
+.btn-success {
+  background-color: var(--gelungen);
+  border-color: var(--gelungen);
+
+  &:hover,
+  &:not(:disabled):not(.disabled):active,
+  &:not(:disabled):not(.disabled).active {
+    background-color: var(--gelungen-tief);
+    border-color: var(--gelungen-tief);
+  }
+
+  &:focus,
+  &.focus {
+    background-color: var(--gelungen-tief);
+    border-color: var(--gelungen-tief);
+    box-shadow: 0 0 0 0.2rem color-mix(in oklab, var(--gelungen) 50%, transparent);
+  }
+}
+
+.btn-danger {
+  background-color: var(--misslungen);
+  border-color: var(--misslungen);
+
+  &:hover,
+  &:not(:disabled):not(.disabled):active,
+  &:not(:disabled):not(.disabled).active {
+    background-color: var(--misslungen-tief);
+    border-color: var(--misslungen-tief);
+  }
+
+  &:focus,
+  &.focus {
+    background-color: var(--misslungen-tief);
+    border-color: var(--misslungen-tief);
+    box-shadow: 0 0 0 0.2rem color-mix(in oklab, var(--misslungen) 50%, transparent);
+  }
+}
+
+// Die Alarmkaesten. Gefunden hat sie Punkt 5 der neuen Probe, und zwar genau so, wie er gedacht
+// ist: er liest die Klassennamen aus dem **Buendel** und misst sie einzeln, statt darauf zu
+// warten, dass ein Besuch sie zeigt. Alle vier sind erreichbar, und `alert-success` sieht eine
+// Studierende bei **jeder** bestandenen Aufgabe -- es ist der Kasten „n Pruefungen bestanden".
+//
+//   .alert-success  die bestandenen Pruefungen des Graders   (App.js, Messages)
+//   .alert-warning  die Lint-Meldungen -- Rat, kein Fehler   (App.js, Messages)
+//   .alert-danger   der Auffangkasten bei einem Absturz      (Feedback.js, ErrorFallback)
+//   .badge-danger   das „neu" am Rueckmeldungskopf           (App.js)
+//
+// Bootstraps Konstruktion bleibt (helle Flaeche, dunkler Text, eine Stufe dunklere Linie); nur
+// die Toene kommen aus der Familie.
+.alert-success {
+  background-color: var(--gelungen-flaeche);
+  border-color: var(--gelungen-linie);
+  color: var(--gelungen-text);
+}
+
+.alert-warning {
+  background-color: var(--hinweis-flaeche);
+  border-color: var(--hinweis-linie);
+  color: var(--hinweis-text);
+}
+
+.alert-danger {
+  background-color: var(--misslungen-flaeche);
+  border-color: var(--misslungen-linie);
+  color: var(--misslungen-text);
+}
+
+.badge-danger {
+  background-color: var(--misslungen);   // weiss darauf 5,75 : 1
+}
+
+// Im dunklen Schema kehrt sich die Schriftfarbe der Knoepfe um, und das ist gerechnet und nicht
+// geraten: `--marke` wird dort hell (oklch 0.749), und Bootstraps weisse Knopfschrift steht
+// darauf mit **2,31 : 1** -- weit unter AA. `--grund` darauf sind 7,92 : 1. Dasselbe gilt fuer
+// die beiden Ampelknoepfe, deren dunkle Flaechen auf denselben 7,92 : 1 liegen.
+//
+// `:root:not(.eidl-nur-hell)` wie im Tokenblock: eine Seite, die beim Dunkelmodus (noch) nicht
+// mitmacht, soll auch diese Umkehrung nicht bekommen.
+@media (prefers-color-scheme: dark) {
+  :root:not(.eidl-nur-hell) {
+    .btn-primary,
+    .btn-success,
+    .btn-danger {
+      color: var(--grund);
+    }
+
+    // Bootstraps `.btn-outline-secondary` setzt im Hover `color: var(--grund)` auf `--marke` --
+    // im Dunkeln ist das richtig herum, im Hellen auch; hier bleibt nur die Ruhefarbe, die auf
+    // dem dunklen Grund steht.
+    .btn-outline-secondary {
+      color: var(--marke);
+    }
+  }
+}
+
+// Das Abzeichen an der bestandenen Aufgabe und der Schalter in der Moderationsleiste trugen
+// eigene Gruentoene (#1a7f37 aus GitHubs Palette, #19ab27 frei gegriffen) -- zwei weitere Systeme
+// an Stellen, die eine Probe im Anfangszustand nicht sieht.
+.step-passed .step-passed-badge {
+  color: var(--gelungen-text);
+}
+
+.eidl-toggle--an .eidl-toggle__bahn {
+  background-color: var(--gelungen);
+}
+
+// Hier stand `.output-prediction`, die „was gibt dieser Code aus?"-Auswahl des Upstreams: ein
+// durchgehend dunkles Panel mit #56ff94 auf #004200 und #ff0000 auf #660000, der lautesten Ampel
+// des ganzen Baums. Sie war **in 0 von 126 Schritten dieses Korpus erreichbar** -- kein Schritt
+// setzt `predicted_output_choices`, und das ist nachgezaehlt und nicht vermutet. Am 18.11.2026
+// entfernt statt umgefaerbt: Umfaerben waere Arbeit an Code gewesen, den niemand erreicht, und
+// haette aus einem dunklen Panel ein halb helles gemacht. Derselbe Schritt wie birdseye in
+// Stufe O. Damit faellt eine der drei benannten Ausnahmen im CSS-Inventar weg.
+
+// Die Fusszeile der Kursseite und des Inhaltsverzeichnisses. Dieselbe Liste wie auf den
+// statischen Seiten (`frontend/src/navigation.json`), und absichtlich dieselbe Gestalt wie dort:
+// eine duenne Linie, kleiner Text, `--leise`. Sie steht am Ende der Textspalte und nicht am Ende
+// des Dokuments, weil die Kursseite genau fensterhoch ist und nicht scrollt -- die Begruendung
+// steht an der Stelle in `App.js`.
+// `nav.eidl-fuss` und nicht `.eidl-fuss`, und das ist kein Geschmack: die Fusszeile steht auf der
+// Kursseite **innerhalb** von `.book-text.markdown-body`, und `github-markdown-css` wird in
+// `App.js` *nach* dieser Datei importiert. Bei gleicher Spezifitaet gewinnt die spaetere Regel --
+// genau daran sind am Vortag die Links im Aufgabentext haengengeblieben (`#0366d6` trotz
+// `.book-text a`). `.markdown-body ul` ist (0,1,1); `nav.eidl-fuss ul` ist (0,1,2) und gewinnt
+// ohne `!important`.
+nav.eidl-fuss {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--linie);
+  font-size: .95rem;
+  color: var(--leise);
+
+  // Ohne Mittelpunkte seit dem 27.11.2026: Bricht die Zeile um, hing einer am Zeilenende
+  // („Lizenzen ·“, darunter „Skript“ allein), und CSS kann den letzten Eintrag einer Zeile nicht
+  // erkennen. Der breitere Abstand trennt allein. Dieselbe Regel steht in `deploy/site_texte.py`.
+  ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1.25rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  // `.markdown-body li+li` gibt jedem Eintrag ausser dem ersten .25em Abstand nach oben: „Start“
+  // stand darum 4 px hoeher als die anderen (gemessen am 27.11.2026).
+  li + li {
+    margin-top: 0;
+  }
+
+  // Auf dem Telefon zwei Spalten, damit die Eintraege untereinander fluchten statt zu flattern.
+  @media (width < 30em) {
+    ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 1.25rem;
+    }
+  }
+
+  // Unterstrichen, wie auf den statischen Seiten: in dieser Zeile unterscheidet sonst nur die
+  // Farbe einen Link von der aktuellen Seite (WCAG 1.4.1). Die Kursseite und das Verzeichnis
+  // setzen sonst `text-decoration: none` auf ihre Links -- ohne diese Zeile saehe dieselbe
+  // Fusszeile auf zwei Seiten verschieden aus, und genau das soll hier nicht mehr vorkommen.
+  a {
+    text-decoration: underline;
+  }
+
+  // Zielgroesse (23.11.2026, erstes SEO-Audit, Befund 13): die Links waren 20 px hoch, unter den
+  // 24 px aus WCAG 2.5.8, und die Eintraege stehen dicht beieinander. Der Abstand gehoert dem
+  // Eintrag, nicht dem Text, also inline-block mit Polster; dieselbe Regel steht in
+  // `deploy/site_texte.py` fuer die statischen Seiten.
+  a, [aria-current] {
+    display: inline-block;
+    padding-block: .3rem;
+  }
+
+  [aria-current] {
+    font-weight: 600;
+    color: var(--tinte);
+  }
+}
+
+nav.eidl-fuss .eidl-stand {
+  margin: .5rem 0 0;
+  font-size: .9em;
+}
+
+// Die Auflösung nach dem Bestehen (27.11.2026): abgesetzt wie eine Randnotiz, nicht wie eine
+// weitere Aufgabe. Ohne JavaScript steht sie als zugeklapptes `<details>` da (`vorrendern.mjs`).
+.aufloesung {
+  margin-top: .75rem;
+  padding: .75rem 1rem;
+  border-radius: 8px;
+  background: var(--flaeche);
+  border-left: 3px solid var(--marke);
+
+  > summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Zwei Fusszeilen auf der Kursseite, je nach Breite genau eine sichtbar (`Fusszeile.js`, `ort`).
+nav.eidl-fuss.eidl-fuss-schmal {
+  display: none;
+}
+
+@media (width < 48em) {
+  nav.eidl-fuss.eidl-fuss-breit {
+    display: none;
+  }
+
+  nav.eidl-fuss.eidl-fuss-schmal {
+    display: block;
+    margin-top: 0;
+  }
+}
+
+.navbar.bg-light {
+  background-color: var(--flaeche-leise) !important;  // Bootstraps eigenes !important ueberbieten
+  border-bottom-color: var(--linie) !important;
+
+  .nav-link {
+    color: var(--marke);
+
+    &:hover,
+    &:focus {
+      color: var(--marke-tief);
+    }
+  }
+}
+
+// Die drei Aufklappboxen trugen einen schwarzen Verlauf aus Bootstrap-3-Zeiten (siehe
+// `.card__trigger` weiter unten). Ein Verlauf aus Schwarz macht jede Flaeche grau, egal welche
+// Marke darueber liegt -- darum hier eine echte Flaeche statt einer Abdunklung.
+.assistant {
+  .card-body {
+    padding-inline: calc(1rem - 1px);
+  }
+
+  .card {
+    border-color: var(--linie);
+    background-color: var(--karte);
+  }
+
+  .card__trigger {
+    background: var(--flaeche);
+    color: var(--tinte);
+
+    &:hover {
+      background: color-mix(in oklab, var(--flaeche) 85%, var(--marke));
+    }
+  }
+}
+
+// `.book-text.markdown-body` und nicht `.book-text`: `github-markdown-css` setzt
+// `.markdown-body a { color: #0366d6 }` -- dieselbe Spezifitaet (0,1,1), und es steht spaeter im
+// Buendel, also gewinnt es. Gemessen am 18.11.2026: die Links im Aufgabentext waren noch
+// rgb(3,102,214), also genau das Fremdblau, das hier verschwinden sollte. Zwei Klassen am selben
+// Element ergeben (0,2,1) und gewinnen ohne `!important`.
+// Eine Schrift fuer das ganze Angebot (18.11.2026). `github-markdown-css` bringt ihren eigenen
+// Stapel mit (`-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial …`), Bootstrap
+// einen aehnlichen -- beide landen auf Linux bei Helvetica/Arial, waehrend die statischen Seiten
+// `system-ui` benutzen und damit die Schrift des Systems. Der Unterschied ist sichtbar, nicht
+// nur notiert. Zwei Klassen, damit es gegen `.markdown-body` gewinnt (gleiche Spezifitaet, und
+// github-markdown-css steht spaeter im Buendel).
+// Am `body`, nicht an einer Liste von Behaeltern: Bootstrap setzt `body { font-family: … }`, und
+// wer stattdessen einzelne Kaesten aufzaehlt, vergisst einen. Genau das ist am 18.11.2026
+// passiert und die Gegenprobe `fremdfarbe` von `aus_einem_guss.js` hat es gefunden -- ein Absatz,
+// der direkt am `body` haengt, trug noch Bootstraps Stapel. `.markdown-body` braucht trotzdem
+// eine eigene Zeile, weil github-markdown-css die Familie dort ausdruecklich setzt.
+body,
+.book-text.markdown-body {
+  font-family: var(--schrift);
+}
+
+// Die Anzeigeschrift, und nur dort, wo sie hingehoert (18.11.2026). Ueberschriften im
+// Aufgabentext, in der Leiste und im Verzeichnis; Fliesstext, Code und Bedienelemente nicht.
+// `--schrift-anzeige` faellt von selbst auf `--schrift` zurueck, solange die Datei nicht da ist.
+h1, h2, h3,
+.book-text.markdown-body h1,
+.book-text.markdown-body h2,
+.book-text.markdown-body h3 {
+  font-family: var(--schrift-anzeige);
+  letter-spacing: -.015em;   // Space Grotesk laeuft in Ueberschriftsgroessen leicht weit
+}
+
+// Die Grundflaeche. Sie stand hier bis zum 18.11.2026 ueberhaupt nicht: der `body` der Kursseite
+// war weiss, weil Bootstrap ihn weiss setzt, und `--grund` galt nur auf den statischen Seiten.
+// Gemessen im dunklen Schema war die Grundflaeche L 1,000 -- weiss. Das ist der Grund, warum der
+// erste Versuch mit dem Dunkelmodus wie ein Fehler aussah: die Leiste und die Kaesten folgten
+// den Token, der Grund darunter nicht. Nicht zwanzig fehlende Deklarationen, sondern **eine**,
+// und die trug alle anderen.
+body {
+  background-color: var(--grund);
+  color: var(--tinte);
+}
+
+// Code bleibt fest: `github-markdown-css` setzt dort SFMono/Consolas, und das ist richtig so --
+// nur wird es hier aus dem Token genommen, damit es eine Stelle gibt.
+.book-text.markdown-body code,
+.book-text.markdown-body pre {
+  font-family: var(--schrift-fest);
+}
+
+// Unterstrichen seit dem 22.11.2026: `markdown_klein.css` nimmt die Linie weg, und die Farbe
+// allein lag gegen den Fliesstext bei 2,96 : 1 (hell) und 1,93 : 1 (dunkel). WCAG 1.4.1 verlangt
+// dann ein zweites Merkmal (Prüfung gegen Modern Web Guidance, Punkt 8).
+.book-text.markdown-body a {
+  color: var(--marke);
+  text-decoration: underline;
+
+  &:hover {
+    color: var(--marke-tief);
+  }
+}
+
+// Die Ladeansicht (EiDL, 18.11.2026; am 19.11. versehentlich geloescht und wiederhergestellt).
+// Warum es sie gibt, steht in App.js bei `laedtNoch`: solange `pages.json` fehlt, malte die App
+// den Buchrahmen mit leeren Kaesten und sprang danach.
+//
+// **`margin-top` ist hier keine Zierde, sondern tragend** -- das ist am 18.11.2026 auf die harte
+// Tour gelernt worden. Beim Umbau auf die Markenfarben ist diese Regel mitgeloescht worden, und
+// der CLS sprang von 0,0000 auf 0,0622. Der Grund: `.book-text` traegt denselben Abstand, und ein
+// oberer Rand kollabiert durch alle Eltern bis zum `body` hinaus. Steht er schon in der
+// Ladeansicht, sitzt der `body` vom ersten Bild an auf y = 59; fehlt er, sitzt er auf y = 0 und
+// rutscht beim Erscheinen des Texts um 59 Pixel nach unten. Die Ansicht haelt also nicht nur den
+// Platz, sie haelt den **Nullpunkt**. Wer diesen Abstand aendert, aendert ihn in beiden Regeln --
+// `eidl/e2e/barrierefreiheit.js` Punkt 1 merkt es sofort, so ist es ja aufgefallen.
+.eidl-laden {
+  margin-top: calc(1vh + 50px);
+  color: var(--leise);
+  font-style: italic;
+}
+
+// Nur fuer die Vorlesestimme (EiDL, 18.11.2026, zweite Runde). `display: none` und
+// `visibility: hidden` waeren auch fuer sie weg; die uebliche Form ist ein Pixel, aus dem Bild
+// geschnitten. `white-space: nowrap` verhindert, dass ein langer Satz die Seite in die Breite
+// zieht, bevor er beschnitten wird.
+.eidl-nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Fokusring der Konsoleneingabe (EiDL, 18.11.2026, zweite Runde). Gemessen: nach dem Tabulator-
+// sprung in die Konsole war nichts zu sehen -- das Feld ist randlos und trug `outline: none` aus
+// `shell/defs/styles/Terminal.js`. Weiss auf dem Terminalgrund rgb(39,40,34) ergibt 14,9 : 1,
+// WCAG 2.4.11 verlangt 3 : 1. `:focus-visible` statt `:focus`, damit der Ring beim Klicken in
+// das Terminal nicht erscheint -- das Terminal zieht den Fokus bei jedem Klick auf sich.
+.terminal input:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+// DIE SYMBOLE (18.11.2026, Verschlankung Stufe 1). Diese vier Regeln standen bis dahin in einem
+// `<style>` von 33 233 Byte, das `@fortawesome/fontawesome-svg-core` zur Laufzeit in den Kopf
+// legte -- mehr CSS, als dieses ganze Blatt hat. Gebraucht wurden daraus genau diese Zeilen; sie
+// sind aus dem eingespritzten Blatt der laufenden Seite herausgelesen, nicht erinnert.
+//
+// `width: 1.25em` bei `height: 1em` ist Absicht und nicht das Seitenverhaeltnis der viewBox:
+// FontAwesome gibt jedem Symbol dieselbe Breite, damit Symbole in einer Reihe untereinander
+// stehen. Der Pfad wird darin zentriert, also verzerrt nichts.
+.svg-inline--fa {
+  box-sizing: content-box;
+  display: inline-block;
+  height: 1em;
+  overflow: visible;
+  vertical-align: -0.125em;
+  width: 1.25em;
+
+  // `fa-lg` kommt genau einmal vor (die Menuetaste in der Leiste). Die drei Werte sind die der
+  // Bibliothek: `calc(20 / 16 * 1em)`, `calc(1 / 20 * 1em)` und die speziellere Regel
+  // `.svg-inline--fa.fa-lg`, die ihre eigene allgemeinere ueberschreibt.
+  &.fa-lg {
+    font-size: 1.25em;
+    line-height: .05em;
+    vertical-align: -0.2em;
+  }
+}
+
+// DREI ENTSCHEIDUNGEN, DIE BISHER BOOTSTRAP GETROFFEN HAT (18.11.2026, Verschlankung Stufe 1).
+//
+// Beim Eindampfen von Bootstrap faellt jede Deklaration weg, die eine Farbe setzt, die niemand
+// hier entschieden hat -- `a{color:#007bff}` liegt 38 Grad vom Markenton, `code{color:#e83e8c}`
+// 62 Grad. Dass das keine Theorie ist, hat `aus_einem_guss.js` Punkt 4 in dem Moment gezeigt, in
+// dem Bootstrap ins Buendel wanderte: sechs fremde Toene, seit jeher ausgeliefert, von einer
+// Probe nie gesehen, weil sie in einer eigenen Datei lagen.
+//
+// Drei dieser Stellen hatte unser Blatt **nicht** ersetzt. Sie stehen jetzt hier, mit Token:
+//
+//  1. die Farbe eines Links, der in keinem der besonderen Bereiche liegt,
+//  2. der Fokusring **jedes** Knopfes (die drei Ampelknoepfe hatten ihren eigenen, die
+//     uebrigen -- `.btn-outline-secondary`, `.btn-link` -- lebten von Bootstraps blauem Ring;
+//     ohne ihn haette `barrierefreiheit.js` Punkt 9 „zeigt den Fokus" verloren),
+//  3. der Fokusring der Eingabefelder im Rueckmeldungsfenster (`.form-control`).
+//
+// Im Bild aendert das nichts: gaebe es heute einen Link oder einen Ring in Bootstraps Blau,
+// haetten Punkt 1 und `barrierefreiheit.js` ihn laengst gemeldet. Was sich aendert, ist die
+// Zustaendigkeit.
+a {
+  color: var(--marke);
+
+  &:hover,
+  &:focus {
+    color: var(--marke-tief);
+  }
+}
+
+// Vor den Knopffarben weiter oben waere falsch: diese Regel ist der Rueckfall, die drei
+// Ampelknoepfe ueberschreiben ihn mit ihrem eigenen Ton. Darum steht sie hier unten.
+.btn:focus,
+.btn.focus {
+  box-shadow: 0 0 0 0.2rem color-mix(in oklab, var(--marke) 50%, transparent);
+}
+
+.form-control:focus {
+  border-color: var(--marke);
+  box-shadow: 0 0 0 0.2rem color-mix(in oklab, var(--marke) 50%, transparent);
+}
+
+// Der Fokusring oben ist nur ein `box-shadow`, und Bootstrap setzt `.btn:focus{outline:0}`. Im
+// Modus „Erzwungene Farben" (Hoher Kontrast unter Windows) entfernt der Browser jeden
+// `box-shadow` -- der Fokus war dort unsichtbar. Ein durchsichtiger Umriss aendert sonst nichts
+// und bekommt dort die Systemfarbe (Prüfung gegen Modern Web Guidance, Punkt 7). Steht nach Bootstrap und
+// schlaegt `.btn:focus` darum bei gleicher Spezifitaet.
+.btn:focus-visible,
+.form-control:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+// Die Kopfzeilen der Aufklappboxen sind seit dem 22.11.2026 `<button>` und haben keinen
+// `box-shadow`-Ring wie `.btn` -- sie brauchen einen sichtbaren Umriss, und zwar nur bei der
+// Tastatur: Bootstraps `button:focus` malte ihn sonst auch nach jedem Mausklick.
+.card__trigger:focus:not(:focus-visible) {
+  outline: 0;
+}
+
+.card__trigger:focus-visible {
+  outline: 2px solid var(--marke);
+  outline-offset: -2px;
+}
+
+// Monokai erreicht im Editor den AA-Kontrast nicht: Kommentare 3,03, Schluesselwoerter 3,93,
+// Zeilennummern 4,1 (barrierefreiheit.js, 27.11.2026). Sichtbar erst, seit Kapitel 0 ein Geruest
+// im Editor hat; vorher war er dort beim Messen leer. Je der naechste hellere Ton mit 4,6:1.
+.ace_editor.ace-monokai .ace_comment { color: #95917b; }
+.ace_editor.ace-monokai .ace_keyword, .ace_editor.ace-monokai .ace_storage { color: #fa4e8c; }
+.ace_editor.ace-monokai .ace_gutter { color: #999a94; }
+
+// Ace hebt einen Tastaturfokus auf Zeilenleiste und Textflaeche mit `.ace_keyboard-focus` hervor,
+// aber nur mit Schatten und Farbe -- im Modus „Erzwungene Farben" blieb davon nichts
+// (`barrierefreiheit.js`, aufgefallen am 23.11.2026, als die Fusszeile auf dem Telefon unter den
+// Editor rueckte und der Editor in die ersten zwoelf Tabulatorstopps kam). Ein durchsichtiger
+// Umriss wie bei `.btn` oben aendert sonst nichts und bekommt dort die Systemfarbe.
+.ace_keyboard-focus:focus-visible,
+.ace_keyboard-focus:focus {
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+}
+
+// Weniger Bewegung, wenn das System darum bittet (ui-behaviors/motion; Prüfung gegen Modern Web Guidance,
+// Punkt 5). Die Uebergaenge, die hier als Stil stehen -- die Hoehe der Aufklappboxen steht als
+// Inline-Stil am Element, darum `!important` --; Schrittwechsel und Scrollen regelt
+// `book/store.js` (`wenigBewegung`).
+@media (prefers-reduced-motion: reduce) {
+  .card__contentOuter,
+  .card__trigger::after,
+  .eidl-toggle__bahn,
+  .eidl-toggle__knopf {
+    transition: none !important;
+  }
+
+  // Die drei Punkte „Code laeuft" bleiben, denn sie sagen etwas; sie wandern nur langsamer.
+  // `:nth-child(n)`, damit die Regel so spezifisch ist wie `div:nth-child(1)` oben und als
+  // spaetere gewinnt.
+  .lds-ellipsis div:nth-child(n) {
+    animation-duration: 2.4s;
+  }
+}
+
+// Vorgerenderter Text (Verschlankung Stufe 3, Punkt 4; `frontend/vorrendern.mjs`). Mit
+// JavaScript ist vom ersten Malen an nur zu sehen, was die App auch zeigt: auf einer Kapitelseite
+// der erste Schritt, auf der Huelle nichts. Ohne JavaScript macht ein `<noscript><style>` in
+// `index.html` beides wieder sichtbar -- dann ist der ganze Text das Nuetzlichste, was die Seite
+// bieten kann. Hier im Stylesheet und nicht als Inline-Style am Element: sonst saehe ein
+// Textextraktor, der Inline-Styles beachtet, wieder nur den ersten Schritt.
+.eidl-vorab-spaeter,
+.eidl-vorab-nur-ohne-js {
+  display: none;
+}
+
+// Die Kopfzeile unter dem Kapiteltitel, vorgerendert und von `Buch.js` gleich nachgemalt.
+.eidl-kopf {
+  color: var(--leise);
+}
+
+// Der Grund fuer „nicht bestanden“ unter der Ausgabe (`TerminalMessage.jsx`, `rueckmeldung`).
+.eidl-terminal-rueckmeldung {
+  margin: .5rem 0;
+  padding: .5rem .75rem;
+  border-left: 3px solid var(--terminal-fehler);
+  color: white;
+
+  code {
+    color: inherit;
+  }
+}
+
+// Was im Terminal gerade laedt (`Terminal.jsx`), neben den drei Punkten.
+.eidl-ladetext {
+  padding-block: .25rem;
+  font-size: .9em;
+}
+
+.eidl-vorab-weiter {
+  margin-top: 2rem;
+
+  ul {
+    list-style: none;
+    padding-left: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.5rem;
+  }
+}
+
+// DAS SCHMALE LAYOUT (22.11.2026, Telefone sind Ziel; Prüfung gegen Modern Web Guidance,
+// Punkt 3, und AGENTS.md).
+//
+// Die Kursseite des Upstreams ist zwei Spalten aus `position: fixed` und `vw`: Text links in 46vw,
+// Editor und Terminal rechts, die Leiste fest 50 px hoch. Bei 375 px blieben davon 173 px fuer den
+// Text und 184 px fuer ein Terminal mit 500 px Mindestbreite, und „Inhaltsverzeichnis" lief ueber
+// die Ueberschrift. Dasselbe am Desktop bei 200 % Zoom (1280 px sind dann 640 CSS-Pixel) -- WCAG
+// 1.4.10, unabhaengig von der Frage nach Telefonen.
+//
+// Unter 48em (768 px bei der Vorgabe; in em, damit auch eine groessere Grundschrift umschaltet)
+// steht alles in EINER Spalte: Leiste, Text samt Assistent und Fusszeile, dann die Knoepfe, dann
+// Editor und Terminal. Die Leiste bleibt `fixed` und 50 px hoch, nur ueber die volle Breite --
+// damit steht der Text an derselben Stelle wie im vorgerenderten HTML, und das Ersetzen springt
+// nicht (`barrierefreiheit.js` Punkt 1 misst den CLS bei 412 px). Die Knoepfe und der Editor
+// kommen erst mit der App und erscheinen UNTER dem Text; ein neues Element darunter ist kein Sprung.
+//
+// `#root` als eigener Formatierungskontext: Der obere Rand der Textspalte und der der Ladeansicht
+// (`calc(1vh + 50px)`) schlugen bis dahin durch `#root` und `body` hindurch -- `body` begann bei
+// 59 px. Im Raster unten schlaegt kein Rand durch, und beim Wechsel von der Ladeansicht zum Raster
+// sprang `body` darum von 59 auf 0, ohne dass sich Text bewegte; die Layout-Instability-API zaehlt
+// es trotzdem (CLS 0,065 bei 412 px, `barrierefreiheit.js` Punkt 1, 22.11.2026). `flow-root` haelt
+// den Rand in `#root`, in jedem Layout gleich. Zu sehen ist davon nichts.
+//
+// Grid statt Flex, weil „Ausfuehren" und der Knopf fuer den grossen Editor in einer Zeile stehen
+// sollen, im DOM aber der Editor dazwischen liegt: `grid-auto-flow: dense` fuellt die Luecke.
+#root {
+  display: flow-root;
+}
+
+@media (width < 48em) {
+  // Das Raster nur am Rahmen der App, nicht am vorgerenderten (`.eidl-vorab`): dort traegt der
+  // Rahmen fuer Leser ohne JavaScript `display: none` (`.eidl-vorab-nur-ohne-js`), und ein
+  // `display: grid` hier schlug das -- auf dem Telefon blitzte der Willkommenstext auf, CLS 0,065
+  // bei 412 px (`barrierefreiheit.js` Punkt 1, 22.11.2026). Der vorgerenderte Rahmen enthaelt nur
+  // die Textspalte und braucht kein Raster.
+  .book-container:not(.eidl-vorab) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-auto-flow: row dense;
+  }
+
+  .book-container {
+    width: auto;
+    margin-inline: var(--rand);
+
+    > * {
+      grid-column: 1 / -1;
+    }
+
+    .navbar {
+      left: var(--rand);
+      right: var(--rand);
+      width: auto;
+    }
+
+    > .editor-buttons {
+      grid-column: 1;
+      position: static;
+    }
+
+    > .full-ide-button {
+      grid-column: 2;
+      position: static;
+      justify-self: end;
+      align-self: start;
+    }
+
+    > .ide {
+      position: static;
+      block-size: 85vh;
+      block-size: 85dvh;
+      min-block-size: 26rem;
+      margin-block: 0.5rem 1.5rem;
+    }
+
+    // Im grossen Editor (`#ide`) stehen Editor und Terminal sonst nebeneinander.
+    > .ide.ide-full .editor-and-terminal {
+      .editor {
+        width: 100%;
+        height: 49%;
+      }
+
+      .terminal {
+        width: 100%;
+        height: 49%;
+      }
+    }
+  }
+
+  // Unter der Textspalte folgt auf dem Telefon gleich der Editor; 3em Abstand liessen dort einen
+  // leeren Streifen von 60 px (27.11.2026).
+  .book-container .book-text {
+    margin-bottom: 1.5rem;
+  }
+
+  // iOS vergroessert die Seite, wenn ein Eingabefeld unter 16 px den Fokus bekommt. Die Konsole
+  // steht sonst in 0.9375rem (15 px); `!important`, weil die Groesse als Inline-Stil kommt.
+  input[name="react-console-emulator__input"] {
+    font-size: 1rem !important;
+  }
+}
+
+// Tippziele auf Touch-Geraeten mindestens 44 px hoch (27.11.2026). Die Knoepfe waren 38 bis 40 px;
+// mit der Maus reicht das, mit dem Finger trifft man daneben.
+@media (pointer: coarse) {
+  .btn {
+    min-block-size: 44px;
+  }
+
+  // Die Leiste ist 50 px hoch; ein 44-px-Ziel passt nur hinein, wenn sie oben und unten je 3 px
+  // laesst (vorher 1vh oben: das Menuesymbol ragte 2,4 px ueber die Unterkante). Menue 44 × 44,
+  // der Link zum Inhaltsverzeichnis 44 hoch (drittes SEO-Audit).
+  .book-container .navbar {
+    padding-block: 3px;
+    align-items: center;
+  }
+
+  .navbar .btn {
+    min-inline-size: 44px;
+  }
+
+  .navbar .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+
+  // Fusszeile: jeder Eintrag 44 px hoch statt 33 (dieselbe Regel in `deploy/site_texte.py`).
+  nav.eidl-fuss a,
+  nav.eidl-fuss [aria-current] {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    padding-block: 0;
+  }
+}
+
+// Die Einfuehrung im Inhaltsverzeichnis ohne Nummer (27.11.2026): die Kapitel zaehlen ab 0.
+.toc-ohne-nummer {
+  list-style: none;
 }

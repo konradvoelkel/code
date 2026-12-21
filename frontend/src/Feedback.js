@@ -5,9 +5,9 @@ import axios from "axios";
 import terms from "./terms.json"
 import * as Sentry from "@sentry/react";
 import {uuidv4} from "sync-message";
-import Popup from "reactjs-popup";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faBug} from "@fortawesome/free-solid-svg-icons";
+import {FensterKnopf} from "./Fenster";
+import {FontAwesomeIcon} from "./Symbol";
+import {faBug} from "./symbole";
 import _ from "lodash";
 
 const SENTRY_DSN = process.env.REACT_APP_SENTRY_DSN;
@@ -109,30 +109,29 @@ ${description.value.trim()}`;
   );
 };
 
+// Flaeche und Rahmen kommen seit dem 22.11.2026 vom `<dialog>` (`.eidl-fenster` in main.scss);
+// hier standen `white` und `lightgray`, im Dunkelmodus unlesbar.
 const feedbackContentStyle = {
-  maxHeight: "90vh",
+  maxHeight: "80vh",
   overflow: "auto",
-  background: "white",
-  border: "solid 1px lightgray",
 }
 
 export function FeedbackMenuButton() {
   if (!SENTRY_DSN) {
     return null;
   }
+  // Seit dem 22.11.2026 ein `<dialog>` (Fenster.jsx) statt `reactjs-popup`. Ausgeliefert wird es
+  // ohne Sentry-DSN nicht, gebaut wird es trotzdem.
   return <p>
-    <Popup
-      trigger={
-        <button className="btn btn-success">
+    <FensterKnopf
+      knopf={(oeffnen) =>
+        <button type="button" className="btn btn-success" onClick={oeffnen}>
           <FontAwesomeIcon icon={faBug}/> {terms.feedback}
-        </button>
-      }
-      modal
-      nested
-      contentStyle={feedbackContentStyle}
+        </button>}
+      label={terms.feedback}
     >
-      {close => <FeedbackModal close={close}/>}
-    </Popup>
+      {close => <div style={feedbackContentStyle}><FeedbackModal close={close}/></div>}
+    </FensterKnopf>
   </p>;
 }
 

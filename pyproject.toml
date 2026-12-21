@@ -1,38 +1,57 @@
-[tool.poetry]
+# Abhaengigkeiten des Builds, verwaltet mit uv (seit dem 21.12.2026, vorher poetry).
+# Aendern: hier eintragen, `uv lock`, beides committen. Eine Fassung heben: `uv lock -P NAME`.
+# Die sha256-Summen stehen in uv.lock; scripts/eidl_build.sh installiert mit `uv sync --locked`, und
+# eidl/grader_proben/lieferkette.py misst, dass eine falsche Summe den Lauf wirklich abbricht.
+[project]
 name = "futurecoder"
 version = "0.1.0"
-description = ""
-authors = ["Alex Hall <alex.mojaki@gmail.com>"]
-package-mode = false
+authors = [{ name = "Alex Hall", email = "alex.mojaki@gmail.com" }]
+requires-python = "==3.14.*"
+# Was hier steht, kann ins python_core-Tar wandern, also in den Browser der Studierenden
+# (core/core_imports.txt).
+dependencies = [
+    "astcheck>=0.2.5,<0.3",
+    "asttokens",
+    "bettererrormessages>=0.4,<0.5",
+    "birdseye",
+    "cheap-repr",
+    "executing",
+    # 0.7.63 auf PyPI ist ein leeres Rad ohne Code (nur dist-info), nachgesehen am 21.12.2026.
+    "friendly-traceback!=0.7.63",
+    "littleutils",
+    "markdown>=3.11.3,<4",
+    "pure-eval",
+    "pyflakes>=4.1.0,<5",
+    "python-runner",
+    "setuptools",
+    "snoop",
+    "stack-data",
+]
 
-[tool.poetry.dependencies]
-python = "3.12.1"
-birdseye = {git = "https://github.com/alexmojaki/birdseye.git", branch = "futurecoder"}
-snoop = "*"
-asttokens = "*"
-cheap_repr = "*"
-littleutils = "*"
-stack_data = "*"
-executing = "*"
-pure_eval = "*"
-python-runner = "*"
-markdown = "^3.8.1"
-astcheck = "^0.2.5"
-pyflakes = "^2.2.0"
-BetterErrorMessages = "^0.4"
-sentry-sdk = "*"
-friendly-traceback = "*"
-setuptools = "*"
+[dependency-groups]
+# Nur zum Bauen und Pruefen; nichts davon landet im Tar.
+dev = [
+    "isort>=9.0.2,<10",
+    "polib>=1.1.1,<2",
+    "pytest==9.2.0",
+    "selenium>=4.24,<5",
+    # Die Fassung, die Pyodide 314.0.8 mitbringt; die Pruefungen im Browser rechnen gegen genau sie.
+    "numpy==2.4.6",
+    # Das PyTorch, mit dem lokal gebaut und getestet wird. Im Browser rechnet das WebAssembly-Rad
+    # torch-2.13.0+pyodide314.0.2.r7 (scripts/fetch_pyodide_packages.sh).
+    "torch==2.15.0+cpu",
+]
 
-[tool.poetry.dev-dependencies]
-flake8 = {version = "^3.8.3", optional = true}
-isort = "^5.1.4"
-polib = "^1.1.1"
+[tool.uv]
+package = false
+# Das CPU-Rad mit `+cpu` gibt es nur fuer Linux (und Windows); gebaut wird auf Linux.
+environments = ["sys_platform == 'linux'"]
 
-[tool.poetry.group.dev.dependencies]
-pytest = "7.3.1"
-selenium = "^4.24.0"
+[tool.uv.sources]
+birdseye = { git = "https://github.com/alexmojaki/birdseye.git", rev = "8aa06c7e6854d22ecd9fcef05edca2acabb043a1" }
+torch = { index = "pytorch-cpu" }
 
-[build-system]
-requires = ["poetry>=0.12"]
-build-backend = "poetry.masonry.api"
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

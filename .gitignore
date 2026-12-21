@@ -146,3 +146,34 @@ homepage/static/css/**/*.css
 translations/codes.json
 .DS_Store
 translations/chunks/
+
+# EiDL (code.konradvoelkel.com)
+node_modules/
+eidl/ergebnisse/_snippets.json
+# aus dem Korpus erzeugt (scripts/generate_eidl_felder.py), nur fuer ?mod=1
+frontend/public/eidl_felder.json
+frontend/public/pyodide/
+deploy/deploy.local.env
+deploy/site.local.env
+
+# aus english.po + translations/ui_de.json erzeugt (translations/build_locale.py)
+translations/locales/de/
+build_karten/
+
+# Die Probe `eidl/e2e/e2e_browser.js` schreibt ihren Screenshot in das Verzeichnis, aus dem sie
+# gerufen wird (Vorgabe: hier). Am 19.11.2026 ist er mit `git add -A` in den Baum gerutscht und
+# wird bei jedem Lauf neu geschrieben -- das gehoert nicht in die Versionierung.
+eidl_e2e.png
+
+# Aufgabenbuch: aus dem Korpus erzeugt (scripts/aufgabenbuch.py)
+eidl/aufgabenbuch/
+
+# Arbeitsnotizen, Berichte, TODO und Aenderungsprotokoll liegen lokal und gehoeren
+# nicht zum Repository (27.11.2026).
+/.claude/
+
+# Die echte Serverkonfiguration bleibt lokal; die CSP daraus steht in deploy/csp.txt.
+/deploy/caddy/
+
+# Bildschirmfotos der Browser-Proben
+/eidl/e2e/*.png

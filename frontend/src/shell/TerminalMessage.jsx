@@ -20,10 +20,19 @@ export default class TerminalMessage extends Component {
     if (content.type === "syntax_error") {
       return <div
         className="traceback"
-        style={{...sourceStyles, color: "red"}}
+        style={{...sourceStyles, color: "var(--terminal-fehler)"}}
       >
         {content.text}
         <FriendlyMessage friendly={content.friendly}/>
+      </div>
+    }
+
+    // Die Meldungen der Pruefung nach einem Lauf, der nicht bestanden hat (`showCodeResult`). Das
+    // HTML ist dasselbe, das die Karte „Rückmeldung“ zeigt, und dort ebenso eingesetzt.
+    if (content.type === "rueckmeldung") {
+      return <div className="eidl-terminal-rueckmeldung">
+        <strong>{terms.not_passed_yet}</strong>
+        {content.meldungen.map((m, i) => <div key={i} dangerouslySetInnerHTML={{__html: m}}/>)}
       </div>
     }
 
@@ -34,7 +43,7 @@ export default class TerminalMessage extends Component {
     let color = "white";
     if (typeof content === "object") {
       if (["stderr", "traceback"].includes(content.type) || content.type.includes("error")) {
-        color = "red";
+        color = "var(--terminal-fehler)";
       }
       content = content.text;
     }

@@ -1,0 +1,274 @@
+/* Die Farben von EiDL interaktiv -- die EINZIGE Quelle dafuer (18.11.2026).
+ *
+ * Gelesen wird diese Datei von zwei Seiten:
+ *   * `frontend/src/css/main.scss` bindet sie mit `@use "marke"` ein (Kursseite, ueber Vite) --
+ *     darum ein Sass-Partial mit Unterstrich, obwohl der Inhalt reines CSS ist: so zieht Sass sie
+ *     ein, statt ein `@import url(...)` in die ausgelieferte Datei zu schreiben,
+ *   * `deploy/site_texte.py` liest sie woertlich und schreibt sie in den <style> der
+ *     Startseite, des Impressums und der Datenschutzerklaerung.
+ * Es gibt also keine zweite Kopie, die auseinanderlaeuft. Dasselbe Prinzip wie bei
+ * `deploy/site.env` (Herkunft) und `deploy/site.local.env` (Anschrift): eine Tatsache, eine Datei.
+ *
+ * WARUM DIESE DATEI UEBERHAUPT ENTSTAND (gemessen am 18.11.2026): die Startseite lag auf
+ * `#6f59a6` = oklch(0.521 0.119 295.1), die **Kursseite** auf Bootstraps `#0062cc` =
+ * oklch(0.513 0.182 257.0). Ein Produkt, zwei Farbsysteme, 38 Grad auseinander -- und das Blau
+ * war die *einzige* bunte Farbe der ganzen Kursseite (alles andere unter Chroma 0,02) und dabei
+ * anderthalbmal so gesaettigt wie die Marke selbst. Das war der „quietschige" Eindruck, und er
+ * kam nicht von der Helligkeit, sondern davon, dass ein Fremdkoerper allein im Raum stand.
+ *
+ * DER FARBTON IST NICHT FREI WAEHLBAR. 295 Grad ist die Klammer zur Familie: `eidl-skript`
+ * (das Skript, zu dem diese Uebungen gehoeren) und hAInrich2 liegen auf demselben Ton, im
+ * Farb-Ledger festgehalten. „Individueller" darf nicht heissen „eine andere Marke als das
+ * Skript, zu dem es gehoert". Das Eigene kommt aus dem Motiv, nicht aus dem Farbton.
+ *
+ * OKLCH UND NICHT HEX, und das war eine Messung wert: `getComputedStyle` gibt eine Farbe in dem
+ * Farbraum zurueck, in dem sie geschrieben steht. Chromium 159 liefert fuer eine oklch-Farbe
+ * genau diese Zeichenkette -- ein Regex ueber die Zahlen haelt sie fuer RGB und misst **falsch,
+ * nicht gar nicht**. `eidl/e2e/barrierefreiheit.js` rechnet darum seit dem 18.11.2026 oklch nach
+ * sRGB um und bricht bei jeder Schreibweise, die es nicht kennt (Punkt 13, Gegenprobe
+ * `EIDL_GEGENPROBE=fremdfarbe`). Erst danach durfte diese Datei oklch benutzen.
+ *
+ * Die Hex-Werte in den Kommentaren sind die alten Werte der Startseite; sie zeigen, dass der
+ * Umstieg auf oklch keine Farbe verschoben hat.
+ */
+/* Die Anzeigeschrift. Eine Datei, variable Achse 300-700, latin-Teilsatz von fontsource.
+ *
+ * `font-display: swap` und nicht `block`: eine Ueberschrift, die erst nach der Schrift sichtbar
+ * wird, ist schlechter als eine, die in der Systemschrift anfaengt. Was `swap` kostet, ist ein
+ * Layoutsprung beim Tausch -- und genau den misst `eidl/e2e/barrierefreiheit.js` als CLS. Wenn
+ * dort etwas auftaucht, gehoert hier ein `size-adjust` hin und keine Ausrede.
+ *
+ * Diese Regel steht in derselben Datei wie die Token, weil `deploy/site_texte.py` sie woertlich
+ * liest: so bekommen die statischen Seiten dieselbe Schrift aus derselben Quelle.
+ *
+ * DIE ADRESSE, und sie ist am 18.11.2026 zum zweiten Mal geschrieben worden. Hier steht
+ * `/schrift/…` und nicht `/eidl/schrift/…`, weil das die Form ist, in der Vite eine Datei aus
+ * `public/` benennt: Vite setzt beim Bauen `base` davor (`/eidl/`) und laesst die Datei
+ * unangetastet. Vorher stand hier die fertige Adresse `/eidl/schrift/…` -- gut gemeint, damit sie
+ * von `/` und von `/eidl/` aus gleich stimmt, und gemessen falsch:
+ *
+ *   * Vite erkennt `/eidl/schrift/…` nicht als Verweis auf `public/`, sondern loest ihn gegen
+ *     `root` auf -- also gegen `frontend/eidl/`, das **Ausgabeverzeichnis des vorigen Builds**.
+ *   * Lag dort noch ein Baum (also bei jedem Build ausser dem ersten nach einem frischen
+ *     Auschecken), wurde die Schrift als gewoehnliches Hilfsmittel eingezogen und ein zweites Mal
+ *     nach `static/media/…<hash>.woff2` geschrieben. Ausgeliefert wurden dann **zwei** Kopien
+ *     derselben 22 288 Byte, und der Precache nahm die gehashte ueber `static/media/*` mit.
+ *   * Lag dort keiner, blieb die Adresse stehen -- mit einer Warnung im Bauprotokoll
+ *     („didn't resolve at build time"). Das Ergebnis des Builds hing damit an seiner
+ *     Vorgeschichte, und der Dateiname des CSS wechselte mit.
+ *
+ * Gemessen am 18.11.2026 durch zweimaliges Bauen, einmal mit und einmal ohne `frontend/eidl/`.
+ * Die Lehre ist allgemeiner als diese Zeile: eine Adresse, die ein Bauwerkzeug aufloest, wird von
+ * dessen Regeln gelesen und nicht von unseren Absichten.
+ *
+ * Fuer die statischen Seiten, die kein Vite sehen, setzt `deploy/site_texte.py` dasselbe `/eidl`
+ * davor -- ausdruecklich und mit einer Zusicherung, dass es gegriffen hat. */
+@font-face {
+  font-family: "Space Grotesk Variable";
+  src: url("/schrift/space-grotesk-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+  /* Derselbe Zeichenbereich, fuer den die Datei untersetzt ist -- so laedt der Browser sie
+     erst gar nicht, wenn auf der Seite kein lateinisches Zeichen steht. */
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --marke: oklch(0.521 0.119 295.1);        /* war #6f59a6 -- unveraendert */
+  --marke-tief: oklch(0.44 0.125 295.1);    /* Hover und aktiv; weiss darauf 8,0 : 1 */
+  --flaeche: oklch(0.949 0.027 295.1);      /* war #efebff -- ruhige Flaeche, Kartenkoepfe */
+  --flaeche-leise: oklch(0.975 0.013 295.1);/* Leiste; heller als die Flaeche, damit sie zurueckweicht */
+  --grund: #ffffff;
+  --karte: #ffffff;
+  /* Schrift. Gemessen am 18.11.2026 liefen drei Stapel nebeneinander: `system-ui …` auf den
+   * statischen Seiten (17 px), `-apple-system, BlinkMacSystemFont …` auf der Kursseite (16 px,
+   * aus Bootstrap und github-markdown-css) und `"Helvetica Neue", Helvetica, Arial` im
+   * Inhaltsverzeichnis (14 bis 60 px, aus einem dunklen Bootstrap-Theme des Upstreams). Auf
+   * Linux faellt der dritte auf eine *andere* Schrift zurueck als der erste -- der Unterschied
+   * steht also nicht nur im Stylesheet, man sieht ihn. Ab hier gibt es einen Stapel. */
+  --schrift: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --schrift-fest: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  /* Die Anzeigeschrift, NUR fuer Ueberschriften (18.11.2026). Fliesstext bleibt die Systemschrift
+   * -- das ist hAInrich2s Linie, und sie traegt: eine Webschrift im Fliesstext kostet jeden
+   * Besucher Wartezeit fuer etwas, das die Systemschrift genauso gut kann. Ueberschriften sind
+   * kurz, stehen oben und tragen den Charakter.
+   *
+   * `Space Grotesk Variable` kommt ueber `@fontsource-variable/space-grotesk` aus npm, also mit
+   * der Integritaetssumme in `package-lock.json`; `scripts/fetch_pyodide_packages.sh` kopiert die
+   * eine woff2-Datei nach `public/schrift/`. Kein CDN, kein fremder Host -- das waere hier auch
+   * gar nicht erlaubt (CSP `font-src 'self' data:`). */
+  --schrift-anzeige: "Space Grotesk Variable", var(--schrift);
+
+  --tinte: oklch(0.228 0.017 295.2);        /* war #1d1b24 */
+  --leise: oklch(0.47 0.02 295.1);          /* Nebentext; auf --grund 7,6 : 1 */
+  --linie: oklch(0.87 0.018 295.1);
+
+  /* AMPELFARBEN -- Bedeutung bleibt, der Bruch geht weg (18.11.2026).
+   *
+   * Bis hierher kamen „bestanden" und „Fehler" aus Bootstrap: `btn-success` #28a745 liegt
+   * **148 Grad** vom Markenton, `btn-danger` #dc3545 **86 Grad**, und beide sind mit Chroma 0,175
+   * bzw. 0,202 deutlich satter als die Marke (0,119) -- dasselbe Muster wie das Blau, das am
+   * selben Tag verschwunden ist, nur an einer Stelle, die eine Probe nicht sah (siehe unten).
+   *
+   * Sie ganz abzuschaffen waere falsch: Farbe ist hier **Bedeutung**, nicht Schmuck, und das
+   * schnellste Signal dafuer, dass eine Aufgabe sitzt. WCAG 1.4.1 verlangt nicht, auf Farbe zu
+   * verzichten, sondern sich nicht **allein** auf sie zu verlassen -- daneben stehen hier Wort
+   * und Zeichen. Also bleibt die Ampel und zieht in die Familie: **gleiches Chroma (0,119) wie
+   * die Marke, und die Helligkeit so gewaehlt, dass weisse Schrift darauf denselben Kontrast
+   * ergibt wie auf der Marke.** Gleiches L in OKLCH gibt naemlich *nicht* gleichen Kontrast --
+   * WCAG rechnet mit relativer Leuchtdichte, und die haengt am Ton. Darum ist L je Ton
+   * ausgerechnet und nicht abgeschrieben:
+   *
+   *     --marke        5,74 : 1       --marke-tief        8,18 : 1
+   *     --gelungen     5,75 : 1       --gelungen-tief     8,18 : 1
+   *     --misslungen   5,75 : 1       --misslungen-tief   8,17 : 1
+   *
+   * `--gelungen-tief` traegt Chroma 0,110 statt 0,125: bei 0,125 faellt dieses Gruen in dieser
+   * Helligkeit aus dem sRGB-Gamut. Lieber eine Stelle weniger Saettigung als eine Farbe, die der
+   * Browser still beschneidet.
+   *
+   * Die dunklen Fassungen stehen im Block unten; sie kamen am selben Tag dazu, als die Kursseite
+   * den Dunkelmodus bekam. Bis dahin stand hier, sie waeren nicht noetig, weil die Ampel nur auf
+   * der Kursseite vorkommt und die nicht am Dunkelmodus teilnimmt -- das stimmte, solange es
+   * stimmte. */
+  --gelungen: oklch(0.497 0.119 150);           /* #21753c -- war #28a745 (Bootstrap) */
+  --gelungen-tief: oklch(0.416 0.110 150);      /* #095c29 -- Hover und aktiv */
+  --gelungen-text: oklch(0.432 0.119 150);      /* #00612a -- auf weiss 7,6 : 1, wie --leise */
+  --gelungen-flaeche: oklch(0.949 0.027 150);   /* #e2f4e5 -- die ruhige Flaeche, wie --flaeche */
+  --misslungen: oklch(0.524 0.119 25);          /* #a44b46 -- war #dc3545 (Bootstrap) */
+  --misslungen-tief: oklch(0.443 0.125 25);     /* #8b302e */
+  --misslungen-text: oklch(0.459 0.119 25);     /* #8e3734 -- auf weiss 7,6 : 1 */
+  --misslungen-flaeche: oklch(0.949 0.027 25);  /* #ffe8e5 */
+
+  /* Ein dritter Bedeutungston, und er kam erst, als die neue Probe danach gefragt hat: die
+   * Lint-Meldungen des Graders sitzen in `alert-warning`. Das ist **Rat und kein Fehler** -- es
+   * mit `--misslungen` zu faerben, hiesse etwas Falsches sagen, und es mit `--gelungen` erst
+   * recht. Also Amber bei 85 Grad.
+   *
+   * HIER WEICHT DAS CHROMA AB, UND DAS IST GEMESSEN: bei 85 Grad erzwingt sRGB fuer hohe
+   * Saettigung hohe Helligkeit. Mit Chroma 0,119 wie die anderen kommt dieser Ton nicht unter
+   * L 0,580 -- und dann steht der Text mit **3,73 : 1** auf seiner eigenen Flaeche, also unter
+   * WCAG AA. Mit Chroma 0,092 geht er auf L 0,448 und erreicht 6,52 : 1, in einer Reihe mit
+   * --gelungen-text (6,62) und --misslungen-text (6,48). Lieber eine Stelle weniger Saettigung
+   * als ein Kasten, den manche nicht lesen koennen.
+   *
+   * Keine Knopffarbe fuer Amber: es gibt keinen gelben Knopf in dieser App. Ein Token auf Vorrat
+   * waere totes Gewicht; wenn einer kommt, wird er gerechnet (weiss darauf schafft 5,75 : 1 bei
+   * oklch(0.512 0.105 85), das ist nachgesehen). */
+  --hinweis-text: oklch(0.448 0.092 85);        /* #6c5000 -- auf der Flaeche 6,52 : 1 */
+  --hinweis-flaeche: oklch(0.949 0.027 85);     /* #f7edda */
+
+  /* Die Linien der Alarmkaesten. Bootstrap hatte hier dieselbe Konstruktion (eine Stufe dunkler
+   * als die Flaeche), nur in seinen Toenen -- die Form war richtig, die Farbe fremd. */
+  --gelungen-linie: oklch(0.89 0.05 150);       /* #c4e5ca */
+  --misslungen-linie: oklch(0.89 0.05 25);      /* #facfca */
+  --hinweis-linie: oklch(0.89 0.05 85);         /* #ead9b6 */
+
+  /* RASTER -- die dritte Sache, die vier Seiten vierfach beantwortet hatten (18.11.2026).
+   * Farbe und Schrift waren am Vortag auf je eine Quelle gezogen, das Layout nicht: die
+   * statischen Seiten liefen in einer zentrierten Spalte von 42rem, das Inhaltsverzeichnis in
+   * Bootstraps `.container` (bis 1140 px). Darum sahen zwei Seiten mit identischen Farben und
+   * identischer Schrift immer noch nicht gleich aus -- die Abstaende sind die Handschrift, die
+   * man zuerst bemerkt und zuletzt benennt.
+   *
+   * `--mass` ist eine **Zeilenlaenge**, kein Seitenrand: 42rem sind bei 17 px rund 70 Zeichen,
+   * die Spanne, in der Fliesstext gut zu lesen ist. Die Uebungsseite selbst faellt bewusst
+   * heraus -- sie ist zweispaltig, Text neben Editor, und eine Zeilenlaenge waere dort keine
+   * Hilfe, sondern eine Fessel. Alles andere teilt sie. */
+  --mass: 42rem;
+  --rand: 1rem;      /* seitliche Luft, auch auf dem Telefon */
+  --luft: 2rem;      /* oben */
+  --luft-unten: 4rem;
+
+  /* DAS MOTIV: Klammern und Raster (18.11.2026).
+   *
+   * Der Farbton ist nicht das Eigene -- 295 Grad teilt dieses Angebot mit dem Skript, zu dem es
+   * gehoert, und mit hAInrich2. Das Eigene kommt aus dem Motiv, und es kommt aus dem Gegenstand
+   * und nicht aus einem Moodboard: der Kurs handelt von **Achsen und Formen**, und die haeufigste
+   * Rueckmeldung des Graders lautet woertlich `Shape (), erwartet (5,)`.
+   *
+   * Die Klammern sind also schon da; das Motiv erfindet sie nicht, es greift sie auf. Darum
+   * steht die Markierung der aktuellen Seite in derselben festen Schrift, in der die Shapes
+   * gedruckt werden -- `(hier)` neben `(5,)`.
+   *
+   * Das Raster ist die zweite Haelfte: eine Flaeche aus Zellen, die eine zweite, verschobene
+   * Lage bekommt -- die Batch-Achse. Es liegt **nie hinter Fliesstext**. Die Maske laesst es
+   * genau dort stehen, wo die Textspalte nicht ist, und auf dem Telefon, wo es keinen Rand gibt,
+   * verschwindet es ganz. Die Loss-Landschaft waere die naheliegende dritte Idee gewesen und ist
+   * bewusst nicht genommen: die gehoert hAInrich2, und eine Dopplung in der Familie waere das
+   * Gegenteil von Eigenem.
+   *
+   * `--raster-linie` folgt dem Schema, weil es ein Token ist; im dunklen Block steht es noch
+   * einmal. Die Deckkraft ist absichtlich niedrig -- gemessen wird sie nicht als Kontrast,
+   * sondern daran, dass `barrierefreiheit.js` keine Textstelle darueber findet. */
+  --raster-linie: oklch(0.87 0.018 295.1 / 0.5);
+
+  /* Fehlerfarbe im Terminal (22.11.2026). Das Terminal ist in beiden Schemata dunkel
+   * (`rgb(39,40,34)`), darum steht sie nur hier und nicht im dunklen Block. Vorher stand dort
+   * `red`: 3,72 : 1. Dieser Wert ist `--misslungen-text` aus dem dunklen Schema. */
+  --terminal-fehler: oklch(0.776 0.119 25);
+  --raster-zelle: 1.5rem;
+}
+
+/* Der Dunkelmodus gilt auf **allen** Seiten des Angebots, seit die Kursseite am 18.11.2026
+ * dazugekommen ist. Dieser Kommentar hat bis zum Abend desselben Tages das Gegenteil behauptet
+ * (`class="eidl-nur-hell"` am <html>, Kursseite ausgenommen) und war damit die aeltere Haelfte
+ * einer Datei, deren spaeterer Block die Ampel schon dunkel fuehrte -- eine Datei, die sich
+ * selbst widerspricht. Gemessen: `frontend/index.html` traegt die Klasse nicht mehr, und
+ * `document.documentElement.classList.contains("eidl-nur-hell")` ist auf der Kursseite falsch.
+ *
+ * Der Selektor `:not(.eidl-nur-hell)` bleibt trotzdem stehen, und das ist kein Rest: die
+ * naechste Seite, die noch nicht so weit ist, bekommt die Klasse und ist damit heraus, ohne
+ * dass jemand hier zwei Dutzend Regeln anfassen muss.
+ *
+ * Warum es ueberhaupt eine Ausnahme gab: die Kursseite baut auf Bootstrap 4.4.1 und
+ * github-markdown-css, beide hell gesetzt. Ein halb dunkler Kurs sieht aus wie ein Fehler und
+ * ist einer. Was gefehlt hat, waren nicht die erwarteten zwanzig Deklarationen, sondern die
+ * Grundflaeche des `body` (Bootstrap setzt sie weiss) -- und zwei Proben, die **beide** Schemata
+ * messen: `barrierefreiheit.js` Punkt 13 (Kontrast) und `aus_einem_guss.js` Punkt 7 (Flaechen
+ * und Linien gegen den Grund). Der zweite hat am Abend desselben Tages noch zwei fast weisse
+ * Stellen im dunklen Aufgabentext gefunden, die beim ersten Blick keiner gesehen hatte.
+ *
+ * Eine Klasse und kein zweites Tokenset: sonst stuenden die Farben wieder zweimal da, und genau
+ * das ist am selben Tag abgeschafft worden. */
+@media (prefers-color-scheme: dark) {
+  :root:not(.eidl-nur-hell) {
+    --marke: oklch(0.749 0.120 294.8);      /* war #b39ef2 */
+    --marke-tief: oklch(0.83 0.095 294.8);
+    --flaeche: oklch(0.30 0.035 295.1);     /* war #241f33 */
+    --flaeche-leise: oklch(0.255 0.022 295.1);
+    --grund: oklch(0.195 0.012 295.2);      /* war #14121a */
+    --karte: oklch(0.245 0.016 295.1);
+    --tinte: oklch(0.93 0.009 295.1);       /* war #ece9f5 */
+    --leise: oklch(0.75 0.022 295.1);
+    --linie: oklch(0.37 0.022 295.1);
+
+    /* Die Ampel im dunklen Schema. Sie fehlte hier bis zum 18.11.2026, und der Kommentar oben
+     * begruendete das damit, dass die Kursseite nicht am Dunkelmodus teilnimmt. Jetzt tut sie
+     * es, also stehen die Werte hier -- gerechnet wie die hellen, nur gegen `--grund` statt
+     * gegen Weiss: jede Flaeche 7,92 : 1 auf dem Grund, genau wie `--marke` dunkel, und jeder
+     * Text 6,49 : 1 auf seiner eigenen Flaeche, genau wie die hellen 6,4 bis 6,6 : 1. */
+    --gelungen: oklch(0.726 0.119 150);         /* #6cbb7e */
+    --gelungen-tief: oklch(0.80 0.100 150);     /* heller beim Hover -- im Dunkeln die Richtung
+                                                   von `--marke-tief`, nicht die der hellen */
+    --gelungen-text: oklch(0.757 0.119 150);    /* #76c587 */
+    --gelungen-flaeche: oklch(0.30 0.035 150);  /* #213324 */
+    --gelungen-linie: oklch(0.37 0.05 150);
+    --misslungen: oklch(0.753 0.119 25);        /* #f19088 */
+    --misslungen-tief: oklch(0.82 0.095 25);
+    --misslungen-text: oklch(0.776 0.119 25);   /* #f9978f */
+    --misslungen-flaeche: oklch(0.30 0.035 25); /* #3e2725 */
+    --misslungen-linie: oklch(0.37 0.05 25);
+    --hinweis-text: oklch(0.767 0.092 85);      /* #ceaf6d */
+    --hinweis-flaeche: oklch(0.30 0.035 85);    /* #362d19 */
+    --hinweis-linie: oklch(0.37 0.05 85);
+
+    /* Das Raster im dunklen Schema: heller als der Grund statt dunkler, sonst verschwindet es. */
+    --raster-linie: oklch(0.42 0.022 295.1 / 0.55);
+  }
+}

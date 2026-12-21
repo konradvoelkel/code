@@ -59,7 +59,6 @@ def get(msgid, default):
     if result == msgid:
         assert (
             msgid.startswith(("code_bits."))
-            or "output_prediction_choices" in msgid
             or ".disallowed." in msgid
         )
         return default
@@ -98,7 +97,6 @@ def get(msgid, default):
         current_language in ["ta", "zh"]
         and (
             msgid.startswith(("code_bits."))
-            or "output_prediction_choices" in msgid
             or msgid.endswith(".program")
         )
     ):
@@ -148,7 +146,12 @@ def get_code_bits(code):
                     continue
                 yield arg, arg.arg
             node_text = node.name
-        elif isinstance(node, (ast.Str, ast.JoinedStr)):
+        # `ast.Str` ist seit Python 3.14 weg (seit 3.8 veraltet). `ast.Constant` mit einem
+        # `str` darin ist dasselbe; `ast.JoinedStr` (f-Zeichenketten) gibt es weiter.
+        # Laeuft unverändert auch unter 3.12 (EiDL, 19.11.2026, Umstieg auf Pyodide 314).
+        elif isinstance(node, ast.JoinedStr) or (
+            isinstance(node, ast.Constant) and isinstance(node.value, str)
+        ):
             node_text = atok.get_text(node)
             if not re.search(r"[a-zA-Z]", node_text) or re.match(
                 r"""^['"][a-zA-Z]['"]""", node_text
@@ -234,7 +237,9 @@ def get_code_bit(node_text):
         node1 = ast.parse(node_text).body[0].value
         node2 = ast.parse(result).body[0].value
         assert type(node1) == type(node2)
-        assert isinstance(node1, (ast.Name, ast.Str, ast.JoinedStr))
+        assert isinstance(node1, (ast.Name, ast.JoinedStr)) or (
+            isinstance(node1, ast.Constant) and isinstance(node1.value, str)
+        )   # `ast.Str` ist seit Python 3.14 weg, siehe oben
         for quote in ['"', "'"]:
             assert result.startswith(quote) == node_text.startswith(quote)
             assert result.endswith(quote) == node_text.endswith(quote)

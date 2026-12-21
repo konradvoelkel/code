@@ -93,7 +93,7 @@ def test_frontend(caps):
 
 
 def _tests(driver):
-    driver.get("http://localhost:3000/course/#toc")
+    driver.get("http://localhost:3000/eidl/#toc")
 
     # Go to page
     driver.find_element(By.PARTIAL_LINK_TEXT, "Getting elements at a position").click()

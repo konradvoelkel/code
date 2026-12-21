@@ -15,6 +15,7 @@ log = logging.getLogger(__name__)
 class FullRunner(EnhancedRunner):
     question_wizard = False
     input_nodes = {}
+    namespace_hook = None  # EiDL: legt vor jedem Lauf die Aufgabendaten in den Namensraum
 
     def input(self, prompt=""):
         result = super().input(prompt)
@@ -41,6 +42,8 @@ class FullRunner(EnhancedRunner):
             stack_data.Source._class_local("__source_cache", {}).pop(self.filename, None)
 
         self.console.locals.update(assert_equal=assert_equal)
+        if self.namespace_hook:
+            self.namespace_hook(self.console.locals)
 
 
 default_runner = FullRunner(filename="/my_program.py")
@@ -81,6 +84,13 @@ def check_entry(entry, callback, runner=default_runner):
         mode = entry["source"]
         if mode == "shell":
             mode = "single"
+
+        runner.namespace_hook = None
+        if not runner.question_wizard and entry.get("page_slug") in pages and entry.get("step_name") != "final_text":
+            hook_step = pages[entry["page_slug"]].get_step(entry["step_name"])
+            runner.namespace_hook = getattr(hook_step, "setup_namespace", None)
+            if runner.namespace_hook and mode == "single":
+                runner.namespace_hook(runner.console.locals)  # Shell: kein reset, Daten trotzdem bereitstellen
 
         runner.birdseye_objects = None
         try:

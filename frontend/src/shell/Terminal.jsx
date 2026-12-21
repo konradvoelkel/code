@@ -10,7 +10,6 @@ import scrollHistory from './handlers/scrollHistory'
 import sourceStyles from './defs/styles/Terminal'
 import types from './defs/types/Terminal'
 import {bookState} from "../book/store";
-import {OutputPrediction} from "../OutputPrediction";
 
 export default class Terminal extends Component {
   constructor(props) {
@@ -110,7 +109,19 @@ export default class Terminal extends Component {
   }
 
   getStdout() {
-    return this.state.stdout.map((line, i) => <TerminalMessage key={i} content={line}/>)
+    // EiDL (18.11.2026, zweite Runde): Die Ausgabe des eigenen Programms ist der Kern dieses
+    // Kurses -- und sie war fuer eine Vorlesestimme still. `role="log"` mit `aria-live="polite"`
+    // ist die uebliche Form fuer ein Terminal: neue Zeilen werden gelesen, der schon stehende
+    // Text wird nicht bei jeder Aenderung wiederholt (`aria-atomic="false"`), und „polite"
+    // wartet, bis die Stimme gerade nichts anderes sagt.
+    return (
+      // `aria-busy` waehrend ein Lauf noch nichts geliefert hat (27.11.2026): eine Vorlesestimme
+      // wartet dann mit dem Ansagen, bis die Ausgabe steht, statt jede Teilzeile einzeln zu lesen.
+      <div role="log" aria-live="polite" aria-atomic="false" aria-label={this.props.stdoutAriaLabel}
+           aria-busy={bookState.processing}>
+        {this.state.stdout.map((line, i) => <TerminalMessage key={i} content={line}/>)}
+      </div>
+    );
   }
 
   /* istanbul ignore next: Covered by interactivity tests */
@@ -237,11 +248,25 @@ export default class Terminal extends Component {
               <div/>
               <div/>
             </div>}
+            {/* Was gerade laedt, in Worten (27.11.2026, drittes SEO-Audit): bis dahin standen beim
+                ersten Lauf 10 bis 28 s lang nur die drei Punkte da. Die Zeile erscheint schon beim
+                Fokus auf den Editor, denn dann beginnt das Laden (`starteRechenumgebung`). */}
+            {(bookState.rechenumgebung === "laedt" || bookState.rechenumgebung === "fehler") &&
+            <div className="eidl-ladetext" role="status">
+              {bookState.rechenumgebung === "laedt" ? this.props.ladetext : this.props.ladefehler}
+            </div>}
 
-            {bookState.prediction.state !== "waiting" && bookState.prediction.state !== "showingResult" &&
+            {/* Hier stand `bookState.prediction.state !== "waiting" && … !== "showingResult" &&`:
+                waehrend die Vorhersage-Auswahl lief, war die Eingabezeile ausgeblendet. Die
+                Auswahl ist am 18.11.2026 entfernt (0 von 126 Schritten erreichbar), also ist die
+                Zeile immer da. */}
+            {
             <input
               ref={this.terminalInput}
               name={'react-console-emulator__input'}
+              // EiDL (18.11.2026): randloses Feld hinter einem `>>>`, also ohne sichtbare
+              // Beschriftung. Den Namen reicht `Shell` in App.js herein.
+              aria-label={this.props.inputAriaLabel}
               className={this.props.inputClassName}
               style={styles.input}
               onKeyDown={this.handleInput}
@@ -254,11 +279,6 @@ export default class Terminal extends Component {
             }
           </div>
 
-          {
-            bookState.prediction.state !== "hidden" &&
-            <OutputPrediction prediction={bookState.prediction}/>
-
-          }
         </div>
       </div>
     )

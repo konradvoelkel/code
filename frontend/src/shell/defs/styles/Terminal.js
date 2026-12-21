@@ -1,7 +1,7 @@
 
 export default {
   container: {
-    minWidth: '500px',
+    minWidth: 'min(500px, 100%)',  // war '500px': auf dem Telefon 500 px Inhalt in einem 184 px breiten Kasten (22.11.2026)
     minHeight: '300px',
     maxWidth: '100%', // Fill parent before overflowing
     maxHeight: '100%', // Fill parent before overflowing
@@ -14,7 +14,7 @@ export default {
   content: {
     padding: '20px',
     height: '100%',
-    fontSize: '15px',
+    fontSize: '0.9375rem',  // 15 px bei der Vorgabe (Prüfung gegen Modern Web Guidance)
     color: '#FFFFFF',
     fontFamily: 'monospace'
   },
@@ -33,9 +33,14 @@ export default {
     marginBottom: '2em',
     width: '100%',
     background: 'transparent',
-    fontSize: '15px',
+    fontSize: '0.9375rem',  // 15 px bei der Vorgabe (Prüfung gegen Modern Web Guidance)
     color: '#FFFFFF',
-    fontFamily: 'monospace',
-    outline: 'none' // Fix for outline showing up on some browsers
+    fontFamily: 'monospace'
+    // EiDL (18.11.2026, zweite Runde): Hier stand `outline: 'none'` mit dem Kommentar „Fix for
+    // outline showing up on some browsers". Der Umriss *ist* die Fokusanzeige, und sie hier zu
+    // entfernen hiess, dass eine Person, die mit der Tastatur bedient, nach dem Tabulatorsprung
+    // in die Konsole nichts sieht (WCAG 2.4.7). Der Ring steht jetzt in `css/main.scss` unter
+    // `.terminal input:focus` -- dort laesst er sich auch gestalten, was eine Inline-Angabe
+    // nicht tut.
   }
 }

@@ -1,0 +1,32 @@
+# quelle: https://raw.githubusercontent.com/SylvainDe/DidYouMean-Python/7612eeca19dea1a2a9b6d41fdc0eab5c5cd28962/LICENSE
+# geholt: 2026-11-16
+# hinweis: Das Rad von BetterErrorMessages 0.4 bringt keinen Lizenztext mit und nennt im METADATA
+#   keine Lizenz. Dieser Text stammt aus dem Projektarchiv von DidYouMean-Python, dem Projekt, aus
+#   dem das Paket kommt. Der Urheberrechtshinweis lautet dort "Copyright (c) 2014 Sylvain" -- so
+#   steht er hier, und nicht wie im Autorenfeld des Pakets ("Sylvain Desodt").
+#   Festgenagelt auf den Commit, der die LICENSE zuletzt angefasst hat (26.10.2014), und nicht auf
+#   einen Zweig: das Projekt fuehrt nur einen Tag (0.1), es gibt also keinen fuer die hier
+#   ausgelieferte Fassung 0.4. Gegengeprueft -- die Datei unter diesem Commit ist byteweise
+#   dieselbe wie unter master, sha256 943210a2ff94f9ec...
+The MIT License (MIT)
+
+Copyright (c) 2014 Sylvain
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+

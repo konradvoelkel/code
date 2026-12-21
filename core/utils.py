@@ -219,35 +219,6 @@ def check_and_remove_prefix(string, prefix):
     return string, startswith
 
 
-def get_exception_event():
-    import sentry_sdk
-    from sentry_sdk.integrations.pure_eval import PureEvalIntegration
-    from sentry_sdk.integrations.executing import ExecutingIntegration
-
-    os.environ["SENTRY_RELEASE"] = "stubbed"  # TODO get git commit?
-
-    event = {}
-
-    def transport(e):
-        nonlocal event
-        event = e
-
-    sentry_sdk.init(
-        transport=transport,
-        integrations=[PureEvalIntegration(), ExecutingIntegration()],
-    )
-    sentry_sdk.capture_exception()
-
-    assert event
-
-    # https://github.com/getsentry/sentry-python/issues/1536
-    breadcrumbs = event.get("breadcrumbs", {})
-    if isinstance(breadcrumbs, dict):
-        event["breadcrumbs"] = breadcrumbs.get("values", [])
-
-    return event
-
-
 def truncate(seq, max_length, middle):
     if len(seq) > max_length:
         left = (max_length - len(middle)) // 2
@@ -296,7 +267,6 @@ def internal_error_result(e: Exception):
         error=dict(
             details=safe_traceback(e),
             title=f"{truncate_string(exception_string, 100)}",
-            sentry_event=get_exception_event(),
         ),
     )
 

@@ -1,10 +1,12 @@
 {
-  "short_name": "futurecoder",
-  "name": "futurecoder.io",
+  "short_name": "EiDL",
+  "name": "EiDL interaktiv",
+  "id": "/eidl/",
+  "lang": "de",
   "icons": [
     {
       "src": "favicon.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
+      "sizes": "48x48 32x32 16x16",
       "type": "image/x-icon"
     },
     {
@@ -16,10 +18,17 @@
       "src": "512x512.png",
       "type": "image/png",
       "sizes": "512x512"
+    },
+    {
+      "src": "maskable-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
     }
   ],
   "start_url": ".",
+  "scope": "/eidl/",
   "display": "standalone",
-  "theme_color": "#000000",
+  "theme_color": "#6f59a6",
   "background_color": "#ffffff"
 }

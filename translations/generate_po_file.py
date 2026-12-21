@@ -10,7 +10,7 @@ from polib import POEntry, POFile
 
 from core import linting
 from core import translation as t
-from core.text import pages, get_predictions, get_special_messages, load_chapters
+from core.text import pages, get_special_messages, load_chapters
 from core.utils import markdown_codes
 
 this_dir = Path(__file__).parent
@@ -81,16 +81,6 @@ def main():
             else:
                 entry(t.step_program(step), step.program, search_link(step_msgid))
 
-            if step.translate_output_choices:
-                output_prediction_choices = get_predictions(step)["choices"] or []
-                for i, choice in enumerate(output_prediction_choices[:-1]):
-                    if (
-                        not re.search(r"[a-zA-Z]", choice)
-                        or choice in ("True", "False")
-                    ):
-                        continue
-                    entry(t.prediction_choice(step, i), choice, search_link(step_msgid))
-
     for code_bit, comments in code_bits.items():
         entry(
             t.code_bit(code_bit),
@@ -106,12 +96,6 @@ def main():
 
     for key, value in file_to_json(frontend_src / "english_terms.json").items():
         entry(f"frontend.{key}", value)
-
-    entry(
-        "output_predictions.Error",
-        "Error",
-        "Special choice at the end of all output prediction multiple choice questions",
-    )
 
     for key, value in t.misc_terms():
         entry(t.misc_term(key), value)

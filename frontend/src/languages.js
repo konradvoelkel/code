@@ -1,115 +1,77 @@
+// Die Sprachen, in denen diese Software gebaut werden kann. Was hier *nicht* mehr steht, ist der
+// Punkt dieser Datei (Abhängigkeitsabbau §N, 17.11.2026):
+//
+// Der Upstream betreibt je Sprache ein eigenes Firebase-Projekt und hielt dessen Zugangsdaten
+// hier als Daten: Web-API-Schluessel, Auth-Domain, Datenbank-Adresse, Projekt- und App-Kennung
+// und die Google-Analytics-Kennung, siebenmal. Seit Stufe C liegt kein Firebase-SDK mehr im
+// Bundle, die Werte waren also untaetig; ausgeliefert wurden sie trotzdem. Am ausgelieferten
+// Bundle vom 16.11.2026 gezaehlt: acht Web-API-Schluessel (sieben von hier, einer aus
+// `book/store.js`), sieben Analytics-Kennungen und 16 Nennungen fremder Firebase-Hosts. Die
+// Werte selbst stehen in §N des Plans, nicht hier -- diese Datei wird ausgeliefert, und zwar
+// mitsamt ihren Kommentaren: `main.<hash>.js.map` enthaelt den Originalquelltext.
+//
+// Untaetig ist nicht dasselbe wie nicht da. Es sind fremde Kennungen fremder Projekte, sie nennen
+// fremde Hosts, und sie stehen in einer Auslieferung, deren Datenschutzerklaerung sagt, dass
+// nichts das Geraet verlaesst. Wer das Bundle durchsucht, findet Analytics-Kennungen in einer
+// Seite, die keine Analytik hat -- und muss uns glauben, dass sie nichts tun. Also raus:
+// geblieben ist, was die Software braucht (`code`, `name`, `url`, `visible`), und das ist die
+// Zuordnung der Sprache beim Bauen. `scripts/pruefe_firebase.py` prueft seit demselben Tag beide
+// Seiten -- hier darf keine Kennung zurueckkommen, und im fertigen Bundle darf keine stehen,
+// Quelltextkarte eingeschlossen.
+//
+// Mit eingeschaltetem Firebase hat damit keine Sprache mehr eine Konfiguration. Das ist richtig
+// so: dieser Fork hat kein Firebase-Projekt, und die Konfiguration eines fremden zu erben war der
+// Befund vom 13.11.2026. Der Wurf weiter unten sagt das dann laut.
 const languages = [
   {
     code: 'en',
     name: 'English',
     url: 'https://futurecoder.io/',
     visible: true,
-    firebaseConfig: {
-      apiKey: "AIzaSyAZmDPaMC92X9YFbS-Mt0p-dKHIg4w48Ow",
-      authDomain: "futurecoder-io.firebaseapp.com",
-      databaseURL: "https://futurecoder-io-default-rtdb.firebaseio.com",
-      projectId: "futurecoder-io",
-      storageBucket: "futurecoder-io.appspot.com",
-      messagingSenderId: "361930705093",
-      appId: "1:361930705093:web:dda41fee927c949daf88ac",
-      measurementId: "G-ZKCE9KY52F",
-    },
   },
   {
     code: 'es',
     name: 'Español',
     url: 'https://es.futurecoder.io/',
     visible: true,
-    firebaseConfig: {
-      apiKey: "AIzaSyDkTwvLhDE53S5I-AjdKQQ4aFv305kSrfc",
-      authDomain: "futurecoder-es.firebaseapp.com",
-      databaseURL: "https://futurecoder-es-default-rtdb.europe-west1.firebasedatabase.app",
-      projectId: "futurecoder-es",
-      storageBucket: "futurecoder-es.appspot.com",
-      messagingSenderId: "748547684459",
-      appId: "1:748547684459:web:10c851e2fe701d3234192e",
-      measurementId: "G-72RVB6YHN3"
-    }
   },
   {
     code: 'fr',
     name: 'Français',
     url: 'https://fr.futurecoder.io/',
     visible: true,
-    firebaseConfig: {
-      apiKey: "AIzaSyBAC0zYqkdW6hJKD_RyTzBtIgndxyraW6o",
-      authDomain: "futurecoder-fr.firebaseapp.com",
-      databaseURL: "https://futurecoder-fr-default-rtdb.europe-west1.firebasedatabase.app",
-      projectId: "futurecoder-fr",
-      storageBucket: "futurecoder-fr.appspot.com",
-      messagingSenderId: "453289812685",
-      appId: "1:453289812685:web:1b390689ec643db8533f84",
-      measurementId: "G-E3E2910NY5"
-    }
   },
   {
     code: 'es-latam',
     name: 'Español (Argentina)',
     url: 'https://es-latam.futurecoder.io/',
     visible: false,
-    firebaseConfig: {
-      apiKey: "AIzaSyDNpI4qJjFfRWuFqOnonuqmJGYr0Hp3Iuk",
-      authDomain: "futurecoder-es-latam.firebaseapp.com",
-      databaseURL: "https://futurecoder-es-latam-default-rtdb.firebaseio.com",
-      projectId: "futurecoder-es-latam",
-      storageBucket: "futurecoder-es-latam.appspot.com",
-      messagingSenderId: "1084443780130",
-      appId: "1:1084443780130:web:cb507edf79f9ba131b967b",
-      measurementId: "G-W0ZYL2E5W5"
-    }
   },
   {
     code: 'pl',
     name: 'Polski',
     url: 'https://pl.futurecoder.io/',
     visible: true,
-    firebaseConfig: {
-      apiKey: "AIzaSyDUzqc75Vn1UDJ7NSzduCVvwxC3ap9XtSc",
-      authDomain: "futurecoder-pl.firebaseapp.com",
-      databaseURL: "https://futurecoder-pl-default-rtdb.europe-west1.firebasedatabase.app",
-      projectId: "futurecoder-pl",
-      storageBucket: "futurecoder-pl.appspot.com",
-      messagingSenderId: "302555192729",
-      appId: "1:302555192729:web:9544e6dd2015e822708708",
-      measurementId: "G-XG7E3KF703"
-    }
   },
   {
     code: 'ta',
     name: 'தமிழ்',
     url: 'https://ta.futurecoder.io/',
     visible: true,
-    firebaseConfig: {
-      apiKey: "AIzaSyCatBdK3vpK_o7fWxafl-4GtjDKW9en9mY",
-      authDomain: "futurecoder-ta.firebaseapp.com",
-      databaseURL: "https://futurecoder-ta-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "futurecoder-ta",
-      storageBucket: "futurecoder-ta.appspot.com",
-      messagingSenderId: "551486140162",
-      appId: "1:551486140162:web:5cf955d9675eeb3e2e1c1b",
-      measurementId: "G-3PK2WP7CCD"
-    }
   },
   {
     code: 'zh',
     name: '中文',
     url: 'https://zh.futurecoder.io/',
     visible: true,
-    firebaseConfig: {
-      apiKey: "AIzaSyBqtDR34wsBxKB-QrnDY97uJ6uXSVkvb7o",
-      authDomain: "futurecoder-zh.firebaseapp.com",
-      databaseURL: "https://futurecoder-zh-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "futurecoder-zh",
-      storageBucket: "futurecoder-zh.firebasestorage.app",
-      messagingSenderId: "103387137175",
-      appId: "1:103387137175:web:a841284a28104ec4f1d5d2",
-      measurementId: "G-3LND5RGTWT"
-    },
+  },
+  // EiDL: deutsche Oberflaeche. Kein eigenes Firebase-Projekt -- in diesem Fork ist Firebase aus,
+  // und languages.js faellt sonst auf die Konfiguration des ersten Eintrags zurueck.
+  {
+    code: 'de',
+    name: 'Deutsch',
+    url: 'https://code.konradvoelkel.com/',
+    visible: false,
   }
 ];
 
@@ -120,10 +82,28 @@ if (!languageConfig) {
   language = languageConfig.code;
 }
 
+// EiDL, 14.11.2026: kein stiller Rueckfall mehr auf die Konfiguration des ersten Eintrags.
+// Upstream erbt eine Sprache ohne eigenes Firebase-Projekt die von futurecoder.io -- in diesem Fork
+// ist das genau der falsche Vorgabewert: `de` hat keine eigene Konfiguration, und mit eingeschaltetem
+// Firebase wuerden Studierende anonym beim Upstream angemeldet und ihr Fortschritt dorthin
+// geschrieben. (Sicherheitsaudit 13.11.2026, Befund „Firebase-Rueckfall".)
+// Ist Firebase aus, gibt es nichts zu erben: ein leeres Objekt, damit `let {databaseURL} = ...`
+// in store.js nicht ueber `undefined` stolpert. Ist Firebase an und fehlt die Konfiguration, ist das
+// ein Fehler und kein Vorgabewert -- lieber beim Laden laut scheitern als leise fremdanmelden.
+// Seit dem 17.11.2026 (§N) gilt das fuer *jede* Sprache und nicht mehr nur fuer `de`: die fremden
+// Konfigurationen stehen nicht mehr in dieser Datei. Mit eingeschaltetem Firebase faellt dieser
+// Build also absichtlich aus, bis dieser Fork ein eigenes Projekt hat.
 if (!languageConfig.firebaseConfig) {
-  languageConfig.firebaseConfig = languages[0].firebaseConfig;
+  if (process.env.REACT_APP_DISABLE_FIREBASE) {
+    languageConfig.firebaseConfig = {};
+  } else {
+    throw new Error(
+      `languages.js: Sprache '${language}' hat keine firebaseConfig, und Firebase ist nicht ` +
+      `abgeschaltet. Fruehere Fassungen haben hier die Konfiguration von futurecoder.io geerbt. ` +
+      `Entweder REACT_APP_DISABLE_FIREBASE setzen oder der Sprache ein eigenes Firebase-Projekt geben.`);
+  }
 }
 
-export const otherVisibleLanguages = languages.filter(
-  (l) => l.code !== language && l.visible
-);
+// EiDL: keine Links zu den Sprachversionen von futurecoder.io
+export const otherVisibleLanguages = [];
+// (Upstream: languages.filter((l) => l.code !== language && l.visible))

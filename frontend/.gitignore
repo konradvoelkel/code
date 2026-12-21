@@ -10,7 +10,7 @@
 
 # production
 /build
-/course
+/eidl
 
 # misc
 .DS_Store
@@ -26,6 +26,9 @@ yarn-error.log*
 *.load_by_url
 chapters.json
 terms.json
+# Erzeugt von scripts/generate_static_files.py (Verschlankung Stufe 2, 18.11.2026):
+# eine Adresse je Buchseite. Aendert sich mit der Seitenliste, also nicht eingecheckt.
+src/book/seitenAdressen.js
 python_core.tar
 public/birdseye/
 
