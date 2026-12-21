@@ -52,7 +52,7 @@ def _gesucht_roh(task):
         # Ohne sie fehlten `modell`, `netz`, `encode`, `decode` und die Funktionen der Konstruktions-
         # aufgaben in der Zeile „Definiere: …“, obwohl der Grader genau sie aufruft (Entscheidungen 2
         # und 3 aus dem Grader-Durchgang 001, 13.11.2026).
-        muster = re.compile(r'ns\["(\w+)"\]|(?:aufrufbar|ruft)\(ns,\s*"(\w+)"|gefordert\(ns,\s*((?:"\w+"\s*,?\s*)+)\)')
+        muster = re.compile(r'ns\["(\w+)"\]|(?:aufrufbar|ruft)\(ns,\s*"(\w+)"|gefordert\(ns,\s*((?:"\w+"\s*(?:,\s*)?)+)\)')
         namen = []
         for m in muster.finditer(src):
             if m.group(1):
